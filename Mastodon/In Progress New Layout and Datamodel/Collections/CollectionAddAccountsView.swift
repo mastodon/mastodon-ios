@@ -158,27 +158,42 @@ struct CollectionAddAccountsView: View {
                     }
                 }
             }
+        
+            if !viewModel.mustFollowResults.isEmpty {
+                Section {
+                    ForEach(viewModel.mustFollowResults, id: \.id) { accountModel in
+                        CreateCollectionAccountRow(account: accountModel.account, dimmedReason: .mustFollowFirst)
+                    }
+                } header: {
+                    disabledSectionHeader(title: L10nLookup.Scene.CreateCollection.AddAccounts.mustFollowFirst, explainer: L10nLookup.Scene.CreateCollection.AddAccounts.mustFollowFirstExplainer)
+                }
+            }
+            
             if !viewModel.unavailableResults.isEmpty {
                 Section {
                     ForEach(viewModel.unavailableResults, id: \.id) { accountModel in
                         CreateCollectionAccountRow(account: accountModel.account, dimmedReason: .ineligible)
                     }
                 } header: {
-                    VStack(alignment: .leading, spacing: tinySpacing) {
-                        Text(L10nLookup.Scene.CreateCollection.AddAccounts.canNotAdd)
-                            .font(.headline)
-                            .foregroundStyle(.primary)
-                            .accessibilityAddTraits(.isHeader)
-                        
-                        Text(L10nLookup.Scene.CreateCollection.AddAccounts.canNotAddExplainer)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
+                    disabledSectionHeader(title: L10nLookup.Scene.CreateCollection.AddAccounts.canNotAdd, explainer: L10nLookup.Scene.CreateCollection.AddAccounts.canNotAddExplainer)
                 }
             }
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+    }
+    
+    @ViewBuilder private func disabledSectionHeader(title: String, explainer: String) -> some View {
+        VStack(alignment: .leading, spacing: tinySpacing) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(.primary)
+                .accessibilityAddTraits(.isHeader)
+            
+            Text(explainer)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
     }
     
     @ViewBuilder private var addedAccounts: some View {
@@ -241,12 +256,15 @@ struct CreateCollectionAccountRow: View {
     
     enum DimmedReason {
         case alreadyAdded
+        case mustFollowFirst
         case ineligible
         
         var label: String {
             switch self {
             case .alreadyAdded:
                 L10nLookup.Scene.CreateCollection.AddAccounts.alreadyAdded
+            case .mustFollowFirst:
+                L10nLookup.Scene.CreateCollection.AddAccounts.mustFollowFirst
             case .ineligible:
                 L10nLookup.Scene.CreateCollection.AddAccounts.canNotAdd
             }

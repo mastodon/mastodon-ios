@@ -5889,6 +5889,30 @@
         }
       }
     },
+    "Scene.CreateCollection.AddAccounts.mustFollowFirst" : {
+      "comment" : "section title for accounts in search results that must be followed before they can be added to the collection",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Must follow first"
+          }
+        }
+      }
+    },
+    "Scene.CreateCollection.AddAccounts.mustFollowFirstExplainer" : {
+      "comment" : "section subtitle for accounts in search results that must be followed before they can be added to the collection",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These accounts review all follow requests. Followers can add them to collections."
+          }
+        }
+      }
+    },
     "Scene.CreateCollection.AddAccounts.pendingAccountsNoteMessage" : {
       "comment" : "Message that displays when some accounts in your collection are pending",
       "extractionState" : "manual",

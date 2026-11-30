@@ -45,6 +45,7 @@ extension View {
     
     private(set) var accounts: [AccountRowViewModel] = []
     private(set) var availableResults: [AccountRowViewModel] = []
+    private(set) var mustFollowResults: [AccountRowViewModel] = []
     private(set) var unavailableResults: [AccountRowViewModel] = []
     
     private(set) var isSearchInProgress = false
@@ -160,8 +161,9 @@ extension View {
         try Task.checkCancellation()
         let candidates = results
             .map { AccountRowViewModel(account: MastodonAccount.fromEntity($0, authenticatedDomain: authBox.domain), suggestedBecause: nil) }
-        availableResults = candidates.filter { $0.canBeFeatured }
-        unavailableResults = candidates.filter { !$0.canBeFeatured }
+        availableResults = candidates.filter { $0.featureEligibility == .eligible }
+        mustFollowResults = candidates.filter { $0.featureEligibility == .mustFollowFirst }
+        unavailableResults = candidates.filter { $0.featureEligibility == .ineligible }
         searchFoundNothing = candidates.isEmpty
     }
     
@@ -214,6 +216,7 @@ extension View {
     
     private func clearResults() {
         availableResults = []
+        mustFollowResults = []
         unavailableResults = []
         searchFoundNothing = false
     }
@@ -341,8 +344,17 @@ private extension CreateCollectionViewModel {
     }
 }
 
+private enum FeatureEligibility {
+    case eligible
+    case mustFollowFirst
+    case ineligible
+}
+
 private extension AccountRowViewModel {
-    var canBeFeatured: Bool {
-        account._legacyEntity.featureApproval?.currentUserCanFeature == true
+    var featureEligibility: FeatureEligibility {
+        guard let approval = account._legacyEntity.featureApproval else { return .ineligible }
+        if approval.currentUserCanFeature { return .eligible }
+        if approval.followersCanFeature { return .mustFollowFirst }
+        return .ineligible
     }
 }

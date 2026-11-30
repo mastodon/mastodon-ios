@@ -1162,6 +1162,12 @@ public extension L10nLookup.Scene {
             public static func accountsAddedCount(_ addedCount: Int, maxCount: Int) -> String {
                 tr("Localizable-Collections", "Scene.CreateCollection.AddAccounts.accountsAddedCount", addedCount, maxCount)
             }
+            public static let mustFollowFirst: String = {
+                tr("Localizable-Collections", "Scene.CreateCollection.AddAccounts.mustFollowFirst")
+            }()
+            public static let mustFollowFirstExplainer: String = {
+                tr("Localizable-Collections", "Scene.CreateCollection.AddAccounts.mustFollowFirstExplainer")
+            }()
             public static let canNotAdd: String = {
                 tr("Localizable-Collections", "Scene.CreateCollection.AddAccounts.canNotAdd")
             }()
