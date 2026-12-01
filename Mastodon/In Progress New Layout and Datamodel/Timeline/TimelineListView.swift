@@ -696,6 +696,11 @@ struct TimelineListView: View {
         
         switch contentConcealModel.currentMode {
         case .concealAll(_, showTextAnyway: true, _), .neverConceal, .concealMediaOnly:
+            if case .concealAll = contentConcealModel.currentMode {
+                concealedContentsView()
+                    .padding(standardPadding)
+                    .frame(width: useableWidth)
+            }
             ForEach(viewModel.currentDisplaySlice, id: \.self) { item in
                 switch item {
                 case .loadingIndicator:
@@ -865,21 +870,32 @@ struct TimelineListView: View {
         case .concealAll(_, showTextAnyway: false, _):
             concealedContentsView()
                 .padding(standardPadding)
+                .frame(width: useableWidth)
         }
     }
     
     @ViewBuilder func concealedContentsView() -> some View {
         switch viewModel.timeline {
-        case .collection:
-            infoPlusActionCalloutView(
-                image: Image(systemName: "eye.slash"),
-                headline: L10nLookup.Scene.Collections.sensitiveContentHeading,
-                message: L10nLookup.Scene.Collections.sensitiveContentMessage,
-                backgroundColor: Asset.Colors.FigmaToken.bgWarningSoftest.swiftUIColor,
-                buttonText: L10n.Common.Controls.Status.showAnyway,
-                buttonColor: Asset.Colors.FigmaToken.bgWarningSoft.swiftUIColor
-            ) {
-                contentConcealModel.showMoreTextContent()
+        case .collection(let collectionViewModel):
+            let isShowingContent = contentConcealModel.currentMode.isShowingTextContent
+            VStack(alignment: .leading, spacing: standardPadding) {
+                infoPlusActionCalloutView(
+                    image: Image(systemName: "eye.slash"),
+                    headline: L10nLookup.Scene.Collections.sensitiveContentHeading,
+                    message: L10nLookup.Scene.Collections.sensitiveContentMessage,
+                    backgroundColor: Asset.Colors.FigmaToken.bgWarningSoftest.swiftUIColor,
+                    buttonText: isShowingContent ? L10n.Common.Controls.Status.Actions.hide : L10n.Common.Controls.Status.showAnyway,
+                    buttonColor: Asset.Colors.FigmaToken.bgWarningSoft.swiftUIColor
+                ) {
+                    if isShowingContent {
+                        contentConcealModel.hideTextContent()
+                    } else {
+                        contentConcealModel.showMoreTextContent()
+                    }
+                }
+                if isShowingContent, let description = collectionViewModel.collection.description, !description.isEmpty {
+                    Text(description)
+                }
             }
         default:
             EmptyView()
@@ -1084,7 +1100,7 @@ struct TimelineListView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                if let description = collectionViewModel.collection.description, !description.isEmpty {
+                if case .neverConceal = contentConcealModel.currentMode, let description = collectionViewModel.collection.description, !description.isEmpty {
                     Text(description)
                 }
                 let myAccountId = AuthenticationServiceProvider.shared.currentActiveUser.value?.userID
