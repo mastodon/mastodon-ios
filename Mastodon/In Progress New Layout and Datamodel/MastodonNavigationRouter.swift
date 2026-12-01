@@ -95,6 +95,9 @@ enum MastodonNavigationDestination: Identifiable {
         case .myProfile(let viewModel):
             ProfileView()
                 .profileEnvironment(viewModel)
+                .onDisappear() {
+                    viewModel.reloadTimelinesOnNextAppear()
+                }
         case .editProfile(let profileViewModel):
             ProfileEditingView()
                 .profileEditingEnvironment(profileViewModel)
@@ -222,7 +225,7 @@ enum MastodonNavigationDestination: Identifiable {
         case .profile(let account, let relationship):
             navigationPath.append(.existingProfile(profileViewModel(account, relationship: relationship), guid: account.acctWithDomain))
         case .myProfile(let model):
-            model.resetScroll()
+            model.prepareToPushProfileView()
             navigationPath.append(destination)
         default:
             navigationPath.append(destination)

@@ -54,7 +54,7 @@ public enum MastodonFeedLoaderRequest: Equatable {
     case older
     case newer
     case reload
-    case reloadForFilterChange
+    case clearAndReload
     
     var resultsInsertionPoint: InsertLocation {
         switch self {
@@ -62,7 +62,7 @@ public enum MastodonFeedLoaderRequest: Equatable {
             return .end
         case .newer:
             return .start
-        case .reload, .reloadForFilterChange:
+        case .reload, .clearAndReload:
             return .replace
         }
     }
@@ -151,7 +151,7 @@ extension MastodonFeedLoader {
     /// Performing a load request calls the subclass’s implementation of `fetchResults(for:﻿)`, then calls the cache manager‘s `updateCacheByInserting(newlyFetchedResults:at:`). The updated `currentResults` from the cache manager are then run through the subclass’s `filteredResults(fromCachedType:﻿)` before being published.
     public func requestLoad(_ request: MastodonFeedLoaderRequest) {
         if !loadRequestQueue.contains(request) {
-            if request == .reloadForFilterChange {
+            if request == .clearAndReload {
                 loadRequestQueue.removeAll()
             }
             loadRequestQueue.append(request)
@@ -183,7 +183,7 @@ extension MastodonFeedLoader {
     
     func load(_ request: MastodonFeedLoaderRequest) async throws
     {
-        if request == .reloadForFilterChange, let resetTimeline = resetTimeline() {
+        if request == .clearAndReload, let resetTimeline = resetTimeline() {
             updateAfterInserting(newlyFetchedResults: resetTimeline, at: .replace)
         }
         defer { isFetching = false }

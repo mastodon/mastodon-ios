@@ -536,7 +536,7 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
         
         let loadUrl: URL? = {
             switch request {
-            case .newer, .reload, .reloadForFilterChange:
+            case .newer, .reload, .clearAndReload:
                 return nil
             case .older:
                 switch records.nextBottomLoad {

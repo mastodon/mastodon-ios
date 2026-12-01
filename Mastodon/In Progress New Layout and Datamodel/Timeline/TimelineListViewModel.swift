@@ -102,6 +102,7 @@ import MastodonUI
         case activityFilterUpdated
         case mediaFilterUpdated
         case collectionsChanged
+        case myProfileReappeared(keepScrollPosition: Bool) // no pull to refresh available on profile, so we refetch on every appear
     }
     
     public var presentDonationDialog: ((Mastodon.Entity.DonationCampaign) -> ())?
@@ -571,10 +572,13 @@ import MastodonUI
         case .notificationFilterPolicyUpdated:
             loadingState = .requestedReloadFromTop
             feedLoader.requestLoad(.reload)
-        case .activityFilterUpdated, .mediaFilterUpdated:
+        case .myProfileReappeared(keepScrollPosition: true):
+            loadingState = .requestedReloadFromTop
+            feedLoader.requestLoad(.newer)
+        case .myProfileReappeared(keepScrollPosition: false), .activityFilterUpdated, .mediaFilterUpdated:
             loadingState = .initializing
             interactiveReloadTriggerModel.reset(triggered: true)
-            feedLoader.requestLoad(.reloadForFilterChange)
+            feedLoader.requestLoad(.clearAndReload)
         case .asyncRefreshResultsRequested:
             loadingState = .requestedAsyncRefreshResults
             feedLoader.requestLoad(.reload)

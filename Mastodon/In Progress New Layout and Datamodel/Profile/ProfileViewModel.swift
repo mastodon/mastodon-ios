@@ -171,12 +171,19 @@ import MastodonLocalization
         }
     }
     
-    public func resetScroll() {
+    public func prepareToPushProfileView() {
         nestedScrollViewModel.reset()
         postsViewModel?.scrollToTop()
         mediaViewModel?.scrollToTop()
         featuredItemsViewModel?.scrollToTop()
         selectedPage = .activity
+        reloadTimelinesOnNextAppear()
+    }
+    
+    public func reloadTimelinesOnNextAppear() {
+        let innerScrollDisabled = nestedScrollViewModel.innerScrollDisabled
+        postsViewModel?.needsReloadOnNextAppear = .myProfileReappeared(keepScrollPosition: !innerScrollDisabled && selectedPage == .activity)
+        mediaViewModel?.needsReloadOnNextAppear = .myProfileReappeared(keepScrollPosition: !innerScrollDisabled && selectedPage == .mediaOnly)
     }
     
     public func updateMediaFilter() {
