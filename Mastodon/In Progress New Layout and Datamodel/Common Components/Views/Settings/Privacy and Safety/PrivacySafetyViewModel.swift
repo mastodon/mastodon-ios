@@ -152,15 +152,7 @@ extension PrivacySafetyViewModel {
                 return dismiss()
             }
             
-            let domain = authenticationBox.domain
-            let userAuthorization = authenticationBox.userAuthorization
-            
-            let (account, _) = try await APIService.shared.verifyAndActivateUser(
-                domain: domain,
-                clientID: authenticationBox.authentication.clientID,
-                clientSecret: authenticationBox.authentication.clientSecret,
-                authorization: userAuthorization
-            )
+            guard let account = try? await APIService.shared.accountInfo(authenticationBox) else { return }
             
             if let privacy = account.source?.privacy {
                 visibility = .fromPrivacy(privacy)

@@ -979,12 +979,10 @@ extension TimelineListViewModel {
         guard timeline == .homeTimeline else { return }
         guard let authenticatedUser else { return }
         guard let accountCreatedAt = authenticatedUser.authentication.accountCreatedAt else {
-            let updated = try? await APIService.shared.verifyAndActivateUser(domain: authenticatedUser.domain,
-                                                                             clientID: authenticatedUser.authentication.clientID,
-                                                                             clientSecret: authenticatedUser.authentication.clientSecret,
-                                                                             authorization: authenticatedUser.userAuthorization)
-            guard let accountCreatedAt = updated?.1.authentication.createdAt else { return }
-            AuthenticationServiceProvider.shared.updateAccountCreatedAt(accountCreatedAt, forAuthentication: authenticatedUser.authentication)
+            guard let updated = try? await APIService.shared.verifyCredentials(domain: authenticatedUser.domain,
+                                                                             allowNonfunctional: false,
+                                                                               authorization: authenticatedUser.userAuthorization) else { return }
+            AuthenticationServiceProvider.shared.updateAccountCreatedAt(updated.createdAt, forAuthentication: authenticatedUser.authentication)
             return
         }
         

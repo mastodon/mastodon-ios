@@ -271,10 +271,10 @@ public extension AuthenticationServiceProvider {
     
     func updateAccountCreatedAt(_ newCreatedAt: Date, forAuthentication outdated: MastodonAuthentication) {
         authentications = authentications.map { authentication in
-            guard authentication == outdated else {
+            guard authentication.globallyUniqueUserIdentifier == outdated.globallyUniqueUserIdentifier else {
                 return authentication
             }
-            return outdated.updating(accountCreatedAt: newCreatedAt)
+            return authentication.updating(accountCreatedAt: newCreatedAt)
         }
     }
 
