@@ -77,7 +77,6 @@ struct AccountDisplayNameAndHandle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             authorDisplayName
-                .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .alignmentGuide(.gutterAlign) { d in
                     return d[HorizontalAlignment.leading]

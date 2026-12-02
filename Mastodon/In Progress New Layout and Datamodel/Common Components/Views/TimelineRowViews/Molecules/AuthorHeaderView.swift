@@ -14,7 +14,6 @@ struct AuthorHeaderView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack (alignment: .top) {
                 authorDisplayName
-                    .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .alignmentGuide(.gutterAlign) { d in
                         return d[HorizontalAlignment.leading]
@@ -44,6 +43,7 @@ struct AuthorHeaderView: View {
             Text(postViewModel.initialDisplayInfo.actionableAuthorDisplayName)
                 .font(.subheadline)
                 .fontWeight(.semibold)
+                .lineLimit(1)
         }
     }
     

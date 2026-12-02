@@ -201,7 +201,6 @@ struct LinkPreviewCard: View {
                     HStack(spacing: tinySpacing) {
                         AvatarView(style: .circular, size: .tiny, avatarSource: .url(account.avatarURL))
                         MastodonContentView.header(html: account.displayNameWithFallback, emojis: account.emojis, style: .linkPreviewCardAuthorButton)
-                            .lineLimit(1)
                     }
                     .padding(EdgeInsets(top: tinySpacing, leading: 6, bottom: tinySpacing, trailing: 6))
                     .background {

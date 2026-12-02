@@ -65,6 +65,15 @@ public enum PostViewHeaderStyle {
                 .body
         }
     }
+
+    var lineLimit: Int? {
+        switch self {
+        case .author, .socialContext, .linkPreviewCardAuthorButton:
+            1
+        case .profileDisplayName, .pollOption:
+            nil
+        }
+    }
     
     var fontWeight: SwiftUI.Font.Weight {
         switch self {
@@ -130,7 +139,7 @@ extension MastodonContentView: View {
             case .header(let html, let emojis, let style):
                 let block = MastoParseInlineElement(type: .text, contents: html)
                 let row = MastoParseContentRow(contents: [block], style: .paragraph, listItemPrefix: nil, nestedFormatting: [])
-                RowView(row: row, emojis: emojis, font: style.font, lineLimit: Int.max, linkColor: nil)
+                RowView(row: row, emojis: emojis, font: style.font, lineLimit: style.lineLimit, linkColor: nil)
                     .font(Font.system(style.font))
                     .fontWeight(style.fontWeight)
                     .foregroundStyle(style.color)
