@@ -596,8 +596,7 @@ struct TimelineListView: View {
     }
     
     private func canCreateCollections(curatedBy userID: String) -> Bool {
-        UserDefaults.standard.allowCreateCollections
-        && viewModel.currentRelationship(to: userID)?.isMe == true
+        viewModel.currentRelationship(to: userID)?.isMe == true
         && viewModel.authenticatedUser?.authentication.instanceConfiguration?.isAvailable(.collections) == true
     }
     

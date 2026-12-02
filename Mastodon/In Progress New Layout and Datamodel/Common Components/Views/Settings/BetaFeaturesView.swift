@@ -8,14 +8,12 @@ import MastodonSDK
     var useStagingForDonations = false
 //    var testUnreadMarkersForNotifications = false
     var showRateLimitTracker = false
-    var allowCreateCollections = false
     var hasDonationHistory = false
     
     var sections: [BetaTestSettingSection] {
         [
             .init(type: .features, settings: [
-                .showRateLimitTracker,
-                .allowCreateCollections]),
+                .showRateLimitTracker ]),
             .init(type: .donations, settings: [
                 .useStagingForDonations,
                 useStagingForDonations ? .clearPreviousDonationCampaigns : nil
@@ -31,7 +29,6 @@ import MastodonSDK
         useStagingForDonations = UserDefaults.standard.useStagingForDonations
 //        testUnreadMarkersForNotifications = UserDefaults.standard.testUnreadMarkersForNotifications
         showRateLimitTracker = UserDefaults.standard.showRateLimitTracker
-        allowCreateCollections = UserDefaults.standard.allowCreateCollections
         hasDonationHistory = Mastodon.Entity.DonationCampaign.hasHistory()
     }
     
@@ -53,8 +50,6 @@ import MastodonSDK
         case .clearPreviousDonationCampaigns:
             assertionFailure("this is an action, not a setting")
             break
-        case .allowCreateCollections:
-            UserDefaults.standard.toggleAllowCreateCollections()
         }
     }
     
@@ -63,7 +58,6 @@ import MastodonSDK
             switch setting {
             case .useStagingForDonations: useStagingForDonations
             case .showRateLimitTracker: showRateLimitTracker
-            case .allowCreateCollections: allowCreateCollections
             case .clearPreviousDonationCampaigns: false
             }
         }
@@ -100,7 +94,6 @@ enum BetaTestSetting: Hashable {
     case clearPreviousDonationCampaigns
     //case testUnreadMarkersForNotifications
     case showRateLimitTracker
-    case allowCreateCollections
     
     var labelText: String {
         switch self {
@@ -112,8 +105,6 @@ enum BetaTestSetting: Hashable {
             //            return "Test unread markers for notifications"
         case .showRateLimitTracker:
             return "Show API rate limit tracker"
-        case .allowCreateCollections:
-            return "Allow creating Collections"
         }
     }
 }
@@ -135,7 +126,7 @@ struct BetaFeaturesView: View {
     
     @ViewBuilder func row(_ setting: BetaTestSetting) -> some View {
         switch setting {
-        case .allowCreateCollections, .showRateLimitTracker, .useStagingForDonations:
+        case .showRateLimitTracker, .useStagingForDonations:
             ToggleRow(label: setting.labelText, isOn: viewModel.binding(setting))
         case .clearPreviousDonationCampaigns:
             Button(role: .destructive) {

@@ -34,10 +34,6 @@ struct ProfileMainMenuView: View {
             .padding(.leading, geo.safeAreaInsets.leading)
             .padding(.trailing, geo.safeAreaInsets.trailing)
             .ignoresSafeArea(.container, edges: .horizontal)
-            .task(id: authenticationObserver.currentActiveUser?.globallyUniqueUserIdentifier) {
-                guard let authBox = authenticationObserver.currentActiveUser else { return }
-                await checkForCollections(authBox)
-            }
         }
     }
     
@@ -57,7 +53,7 @@ struct ProfileMainMenuView: View {
     
     // MARK: Content buttons
     @ViewBuilder private var contentButtons: some View {
-        if let currentUser = authenticationObserver.currentActiveUser, shouldShowCollectionsRow(userGUID: currentUser.globallyUniqueUserIdentifier) {
+        if let currentUser = authenticationObserver.currentActiveUser, collectionsAreAvailable {
             // Collections
             timelineRow(.collections(curatedByUserID: currentUser.userID), image: Image(phosphor: .circlesFour))
         }
@@ -68,16 +64,8 @@ struct ProfileMainMenuView: View {
     }
     
     // MARK: Collections
-    @State private var hasCollections: [ String : Bool ] = [:]
     private var collectionsAreAvailable: Bool {
         authenticationObserver.currentActiveUser?.authentication.instanceConfiguration?.isAvailable(.collections) == true
-    }
-    private func shouldShowCollectionsRow(userGUID: String) -> Bool {
-        collectionsAreAvailable && (UserDefaults.standard.allowCreateCollections || hasCollections[userGUID] == true)
-    }
-    private func checkForCollections(_ authBox: MastodonAuthenticationBox) async {
-        guard collectionsAreAvailable, let response = try? await APIService.shared.collections(accountID: authBox.userID, authenticationBox: authBox) else { return }
-        hasCollections[authBox.globallyUniqueUserIdentifier] = !response.value.collections.isEmpty
     }
     
     // MARK: Relationship buttons

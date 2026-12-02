@@ -58,17 +58,4 @@ extension UserDefaults {
         let showRateLimitTracker = UserDefaults.standard.showRateLimitTracker
         UserDefaults.standard.showRateLimitTracker = !showRateLimitTracker
     }
-    
-    @objc public dynamic var allowCreateCollections: Bool {
-        get {
-            register(defaults: [#function: true])
-            return bool(forKey: #function) && UserDefaults.isDebugOrTestflightOrSimulator
-        }
-        set { self[#function] = newValue }
-    }
-    
-    public func toggleAllowCreateCollections() {
-        let allowCreateCollections = UserDefaults.standard.allowCreateCollections
-        UserDefaults.standard.allowCreateCollections = !allowCreateCollections
-    }
 }

@@ -407,7 +407,7 @@ extension CollectionViewModel {
     }
     
     var canEditCollection: Bool {
-        isMyCollection && UserDefaults.standard.allowCreateCollections && AuthenticationServiceProvider.shared.currentActiveUser.value?.authentication.instanceConfiguration?.isAvailable(.collections) == true
+        isMyCollection && AuthenticationServiceProvider.shared.currentActiveUser.value?.authentication.instanceConfiguration?.isAvailable(.collections) == true
     }
     
     func collectionMenuActions() -> [MastodonMenuAction.Submenu] {
