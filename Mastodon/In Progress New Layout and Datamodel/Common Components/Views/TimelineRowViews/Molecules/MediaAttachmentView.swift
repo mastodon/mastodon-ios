@@ -380,7 +380,7 @@ struct BlurhashImageView: View {
             if let blurhash {
                 Image(uiImage: blurhash)
                     .resizable()
-                    .scaledToFill()
+                    .aspectRatio(imageDetails.originalSize?.aspectRatio, contentMode: .fill)
             }
             
             if let url {
