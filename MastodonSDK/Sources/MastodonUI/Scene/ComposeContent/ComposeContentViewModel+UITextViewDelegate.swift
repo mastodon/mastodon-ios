@@ -152,33 +152,11 @@ extension ComposeContentViewModel {
             return nil
         }
         let cursorIndex = selectedRange.upperBound
-        let _highlightStartIndex: String.Index? = {
-            var index = text.index(before: cursorIndex)
-            while index > text.startIndex {
-                let char = text[index]
-                if char == "@" || char == "#" || char == ":" {
-                    return index
-                }
-                index = text.index(before: index)
-            }
-            assert(index == text.startIndex)
-            let char = text[index]
-            if char == "@" || char == "#" || char == ":" {
-                return index
-            } else {
-                return nil
-            }
-        }()
-        
-        guard let highlightStartIndex = _highlightStartIndex else { return nil }
-        let scanRange = NSRange(highlightStartIndex..<text.endIndex, in: text)
-        
-        guard let match = text.firstMatch(pattern: MastodonRegex.autoCompletePattern, options: [], range: scanRange) else { return nil }
-        guard let matchRange = Range(match.range(at: 0), in: text) else { return nil }
+        guard let matchRange =  MastodonRegex.autoCompleteRange(in: text, before: cursorIndex) else { return nil }
+        let highlightStartIndex = matchRange.lowerBound
         let matchStartIndex = matchRange.lowerBound
         let matchEndIndex = matchRange.upperBound
         
-        guard matchStartIndex == highlightStartIndex, matchEndIndex >= cursorIndex else { return nil }
         let symbolRange = highlightStartIndex..<text.index(after: highlightStartIndex)
         let symbolString = text[symbolRange]
         let toCursorRange = highlightStartIndex..<cursorIndex

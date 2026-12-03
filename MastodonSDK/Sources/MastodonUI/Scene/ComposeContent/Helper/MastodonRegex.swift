@@ -21,7 +21,28 @@ public enum MastodonRegex {
     /// @…
     /// #…
     /// :…
-    public static let autoCompletePattern = "(?:@([a-zA-Z0-9_]+)(@[a-zA-Z0-9_.-]+)?|#([^\\s.]+))|(^\\B:|\\s:)([a-zA-Z0-9_]+)"
+    public static let autoCompletePattern = "(?:\(autoCompleteMention)|\(autoCompleteHashtag)|\(autoCompleteEmoji))"
+    
+    private static let autoCompleteMention = #"@([a-zA-Z0-9_]+)(@[\p{L}0-9_.-]+)?"# // the domain can contain non-ascii characters, the username cannot
+    
+    private static let autoCompleteHashtag = #"#([^\s.]+)"#
+    
+    private static let autoCompleteEmoji = #"(^\B:|\s:)([a-zA-Z0-9_]+)"#
+    
+    public static func autoCompleteRange(in text: String, before cursor: String.Index) -> Range<String.Index>? {
+        
+        func expandedAutocompleteRangeStillIncludingCursor(from start: String.Index) -> Range<String.Index>? {
+            guard let result = text.firstMatch(pattern: autoCompletePattern, range: NSRange(start..<text.endIndex, in: text)), let range = Range(result.range, in: text), range.lowerBound == start, range.upperBound >= cursor else { return nil }
+            return range
+        }
+        
+        guard let mostRecentStartSymbolIndex = text[..<cursor].lastIndex(where: { $0 == "@" || $0 == "#" || $0 == ":" }) else { return nil }
+        if text[mostRecentStartSymbolIndex] == "@", let earlierIndex = text[..<mostRecentStartSymbolIndex].lastIndex(of: "@"), let range = expandedAutocompleteRangeStillIncludingCursor(from: earlierIndex) {
+            // usernames can have the domain included, which adds a second "@"
+            return range
+        }
+        return expandedAutocompleteRangeStillIncludingCursor(from: mostRecentStartSymbolIndex)
+    }
 
     public enum Search {
         public static let username = "^@?[a-z0-9_-]+(@[\\S]+)?$"
