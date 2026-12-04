@@ -23255,8 +23255,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Account suspended"
+            "state" : "translated",
+            "value" : "Account opgeschort"
           }
         },
         "pl" : {

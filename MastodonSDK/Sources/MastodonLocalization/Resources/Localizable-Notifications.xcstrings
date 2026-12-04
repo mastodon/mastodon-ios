@@ -841,8 +841,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Get a push notification when…"
+            "state" : "translated",
+            "value" : "Ontvang een melding wanneer…"
           }
         },
         "pl" : {
