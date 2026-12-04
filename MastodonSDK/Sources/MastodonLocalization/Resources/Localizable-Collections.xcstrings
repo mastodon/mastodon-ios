@@ -185,13 +185,13 @@
             "value" : "by %1$(authorHandle)@"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "by %1$(authorHandle)@"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "by %1$(authorHandle)@"
@@ -497,13 +497,13 @@
             "value" : "%1$(collectionAuthor)@ added you on %2$(date)@"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$(collectionAuthor)@ added you on %2$(date)@"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$(collectionAuthor)@ added you on %2$(date)@"
@@ -808,13 +808,13 @@
             "value" : "Collections (coming in Mastodon 4.6) allow you to create your own curated lists of accounts to recommend to others."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Collections (coming in Mastodon 4.6) allow you to create your own curated lists of accounts to recommend to others."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Collections (coming in Mastodon 4.6) allow you to create your own curated lists of accounts to recommend to others."
@@ -1119,13 +1119,13 @@
             "value" : "Collections are curated lists of accounts to help others discover more of the Fediverse."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Collections are curated lists of accounts to help others discover more of the Fediverse."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Collections are curated lists of accounts to help others discover more of the Fediverse."
@@ -1431,13 +1431,13 @@
             "value" : "This action can’t be undone."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "This action can’t be undone."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "This action can’t be undone."
@@ -1743,13 +1743,13 @@
             "value" : "Delete “%1$(collectionName)@”?"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Delete “%1$(collectionName)@”?"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Delete “%1$(collectionName)@”?"
@@ -2055,13 +2055,13 @@
             "value" : "Remove %1$(username)@ from this collection?"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Remove %1$(username)@ from this collection?"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Remove %1$(username)@ from this collection?"
@@ -2366,13 +2366,13 @@
             "value" : "This action can’t be undone. This user will still be able to add you to other collections, unless you block them."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "This action can’t be undone. This user will still be able to add you to other collections, unless you block them."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "This action can’t be undone. This user will still be able to add you to other collections, unless you block them."
@@ -2678,13 +2678,13 @@
             "value" : "Remove yourself from “%1$(collectionName)@”?"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Remove yourself from “%1$(collectionName)@”?"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Remove yourself from “%1$(collectionName)@”?"
@@ -2990,13 +2990,13 @@
             "value" : "Create a Collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Create a Collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Create a Collection"
@@ -3302,13 +3302,13 @@
             "value" : "Delete collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Delete collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Delete collection"
@@ -3614,13 +3614,13 @@
             "value" : "Hide this tab instead"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Hide this tab instead"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Hide this tab instead"
@@ -3926,13 +3926,13 @@
             "value" : "New Collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "New Collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "New Collection"
@@ -4694,15 +4694,9 @@
             }
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "new",
-                  "value" : "%1$(count)lld account"
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "new",
@@ -4712,9 +4706,15 @@
             }
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "new",
+                  "value" : "%1$(count)lld account"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "new",
@@ -5294,16 +5294,16 @@
             "value" : "Kkes"
           }
         },
-        "kmr-TR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rake"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "삭제"
+          }
+        },
+        "ku-TR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rake"
           }
         },
         "lt" : {
@@ -5606,13 +5606,13 @@
             "value" : "Remove me"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Remove me"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Remove me"
@@ -5918,13 +5918,13 @@
             "value" : "Report collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Report collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Report collection"
@@ -6230,13 +6230,13 @@
             "value" : "Sensitive content"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Sensitive content"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Sensitive content"
@@ -6542,13 +6542,13 @@
             "value" : "The description and accounts may not be suitable for all viewers."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "The description and accounts may not be suitable for all viewers."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "The description and accounts may not be suitable for all viewers."
@@ -6854,13 +6854,13 @@
             "value" : "Share collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Share collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Share collection"
@@ -6978,6 +6978,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分享收藏名單"
+          }
+        }
+      }
+    },
+    "Scene.Collections.Sort.alphabetical" : {
+      "comment" : "menu option for A-Z sorting of accounts ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alphabetical order"
+          }
+        }
+      }
+    },
+    "Scene.Collections.Sort.dateAdded" : {
+      "comment" : "menu option to sort accounts by the date they were added to the collection (oldest first)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date added"
+          }
+        }
+      }
+    },
+    "Scene.Collections.Sort.followerCount" : {
+      "comment" : "menu option to sort accounts with the most followers first",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most followers"
+          }
+        }
+      }
+    },
+    "Scene.Collections.Sort.lastActive" : {
+      "comment" : "menu option to sort accounts with most recent posters first",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last active"
+          }
+        }
+      }
+    },
+    "Scene.Collections.Sort.sortBy" : {
+      "comment" : "button title that opens a menu for sorting the accounts in a collection",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sort by"
           }
         }
       }
@@ -7165,13 +7225,13 @@
             "value" : "Stay tuned for Collections"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Stay tuned for Collections"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Stay tuned for Collections"
@@ -7477,13 +7537,13 @@
             "value" : "You’re featured in this collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "You’re featured in this collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "You’re featured in this collection"
@@ -8245,15 +8305,9 @@
             }
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "new",
-                  "value" : "Add up to %1$(limit)lld account"
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "new",
@@ -8263,9 +8317,15 @@
             }
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "new",
+                  "value" : "Add up to %1$(limit)lld account"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "new",
@@ -8845,13 +8905,13 @@
             "value" : "%1$(addedCount)lld/%2$(maxCount)lld accounts added"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$(addedCount)lld/%2$(maxCount)lld accounts added"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$(addedCount)lld/%2$(maxCount)lld accounts added"
@@ -9157,13 +9217,13 @@
             "value" : "Already added"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Already added"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Already added"
@@ -9469,13 +9529,13 @@
             "value" : "Can’t be added"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Can’t be added"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Can’t be added"
@@ -9781,13 +9841,13 @@
             "value" : "These accounts may have opted out of discovery, or they might be on a server that doesn’t support collections."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "These accounts may have opted out of discovery, or they might be on a server that doesn’t support collections."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "These accounts may have opted out of discovery, or they might be on a server that doesn’t support collections."
@@ -10093,13 +10153,13 @@
             "value" : "No one is in this collection yet"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "No one is in this collection yet"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "No one is in this collection yet"
@@ -10405,13 +10465,13 @@
             "value" : "Must follow first"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Must follow first"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Must follow first"
@@ -10717,13 +10777,13 @@
             "value" : "These accounts review all follow requests. Followers can add them to collections."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "These accounts review all follow requests. Followers can add them to collections."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "These accounts review all follow requests. Followers can add them to collections."
@@ -11029,13 +11089,13 @@
             "value" : "Accounts may appear as pending when we’re awaiting a response from the user or their server. Only you can see pending accounts."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Accounts may appear as pending when we’re awaiting a response from the user or their server. Only you can see pending accounts."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Accounts may appear as pending when we’re awaiting a response from the user or their server. Only you can see pending accounts."
@@ -11341,13 +11401,13 @@
             "value" : "Why am I seeing pending accounts?"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Why am I seeing pending accounts?"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Why am I seeing pending accounts?"
@@ -11653,16 +11713,16 @@
             "value" : "Yegguni"
           }
         },
-        "kmr-TR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tê nirxandin"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "대기중"
+          }
+        },
+        "ku-TR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tê nirxandin"
           }
         },
         "lt" : {
@@ -11965,13 +12025,13 @@
             "value" : "Search for an account to add"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Search for an account to add"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Search for an account to add"
@@ -12277,13 +12337,13 @@
             "value" : "Who will you feature in this collection?"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Who will you feature in this collection?"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Who will you feature in this collection?"
@@ -13045,15 +13105,9 @@
             }
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "new",
-                  "value" : "%1$(characterLimit)lld character limit"
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "new",
@@ -13063,9 +13117,15 @@
             }
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "new",
+                  "value" : "%1$(characterLimit)lld character limit"
+                }
+              },
               "other" : {
                 "stringUnit" : {
                   "state" : "new",
@@ -13644,13 +13704,13 @@
             "value" : "Content warning"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Content warning"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Content warning"
@@ -13956,13 +14016,13 @@
             "value" : "Create collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Create collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Create collection"
@@ -14268,13 +14328,13 @@
             "value" : "Description (optional)"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Description (optional)"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Description (optional)"
@@ -14580,16 +14640,16 @@
             "value" : "Tutlayt"
           }
         },
-        "kmr-TR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ziman"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "언어"
+          }
+        },
+        "ku-TR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziman"
           }
         },
         "lt" : {
@@ -14892,13 +14952,13 @@
             "value" : "Mark as sensitive"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Mark as sensitive"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Mark as sensitive"
@@ -15204,13 +15264,13 @@
             "value" : "Name*"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Name*"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Name*"
@@ -15516,13 +15576,13 @@
             "value" : "None"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "None"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "None"
@@ -15827,13 +15887,13 @@
             "value" : "Hides the collection’s description and accounts behind a content warning. The collection name will still be visible."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Hides the collection’s description and accounts behind a content warning. The collection name will still be visible."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Hides the collection’s description and accounts behind a content warning. The collection name will still be visible."
@@ -16139,13 +16199,13 @@
             "value" : "Basic details"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Basic details"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Basic details"
@@ -16450,13 +16510,13 @@
             "value" : "Add a hashtag that helps others understand the main topic of this collection."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Add a hashtag that helps others understand the main topic of this collection."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Add a hashtag that helps others understand the main topic of this collection."
@@ -16762,13 +16822,13 @@
             "value" : "Topic (optional)"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Topic (optional)"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Topic (optional)"
@@ -17073,13 +17133,13 @@
             "value" : "Discoverable in search results and other areas where recommendations appear."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Discoverable in search results and other areas where recommendations appear."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Discoverable in search results and other areas where recommendations appear."
@@ -17385,16 +17445,16 @@
             "value" : "Azayez"
           }
         },
-        "kmr-TR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gelemperî"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "공개"
+          }
+        },
+        "ku-TR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelemperî"
           }
         },
         "lt" : {
@@ -17697,16 +17757,16 @@
             "value" : "Abani"
           }
         },
-        "kmr-TR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xuyanî"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Visibility"
+          }
+        },
+        "ku-TR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xuyanî"
           }
         },
         "lt" : {
@@ -18008,13 +18068,13 @@
             "value" : "Visible to anyone with a link. Hidden from search results and recommendations."
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Visible to anyone with a link. Hidden from search results and recommendations."
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Visible to anyone with a link. Hidden from search results and recommendations."
@@ -18320,13 +18380,13 @@
             "value" : "Unlisted"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Unlisted"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Unlisted"
@@ -18632,13 +18692,13 @@
             "value" : "Step %1$(stepNumber)lld/%2$(totalSteps)lld"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Step %1$(stepNumber)lld/%2$(totalSteps)lld"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Step %1$(stepNumber)lld/%2$(totalSteps)lld"
@@ -18944,13 +19004,13 @@
             "value" : "New Collection"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "New Collection"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "New Collection"
@@ -19256,13 +19316,13 @@
             "value" : "Edit details"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Edit details"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Edit details"
@@ -19568,13 +19628,13 @@
             "value" : "Manage accounts"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Manage accounts"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Manage accounts"

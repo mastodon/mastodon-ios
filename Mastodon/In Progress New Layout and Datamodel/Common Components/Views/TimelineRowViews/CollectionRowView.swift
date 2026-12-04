@@ -116,6 +116,8 @@ struct CollectionRowView: View {
     }
     @ObservationIgnored private var isPreparingEditFlow = false
     private(set) var isDeleted = false
+    var accountSortOrder: AccountSortOrder = .dateAdded
+    private(set) var contentConcealModel: ContentConcealViewModel
     
     var displayedItems: [Mastodon.Entity.CollectionMember] {
         collection.items.filter { $0.state != .pending && $0.id != removedMyItemID }
@@ -128,6 +130,7 @@ struct CollectionRowView: View {
     init(collection: Mastodon.Entity.Collection) {
         self.id = collection.id
         self.collection = collection
+        self.contentConcealModel = ContentConcealViewModel.newModelRespectingUserExpandSpoilersSetting(isSensitive: collection.sensitive == true)
     }
     
     @ViewBuilder func menuButton(isFullCollectionView: Bool, navigator: MastodonNavigationRouter, relationshipModel: RelationshipViewModel?, didChangeCollection: ((CollectionChange) -> Void)? = nil) -> some View {
@@ -247,7 +250,11 @@ struct CollectionRowView: View {
     
     func updateCollection(_ collection: Mastodon.Entity.Collection) {
         assert(collection.id == id, "Attempting to update a CollectionViewModel with a collection with a different ID will produce unexpected results.")
+        let sensitivityChanged = (collection.sensitive == true) != (self.collection.sensitive == true)
         self.collection = collection
+        if sensitivityChanged {
+            contentConcealModel = ContentConcealViewModel.newModelRespectingUserExpandSpoilersSetting(isSensitive: collection.sensitive == true)
+        }
         updateAvatarUrls(nil)
     }
     
@@ -313,6 +320,35 @@ struct CollectionRowView: View {
         try await APIService.shared.deleteCollection(collectionID: id, authenticationBox: authenticationBox)
         isDeleted = true
     }
+    
+    enum AccountSortOrder: CaseIterable, Hashable {
+        case dateAdded
+        case alphabetical
+        case lastActive
+        case followerCount
+        
+        var title: String {
+            switch self {
+            case .dateAdded: L10nLookup.Scene.Collections.Sort.dateAdded
+            case .alphabetical: L10nLookup.Scene.Collections.Sort.alphabetical
+            case .followerCount: L10nLookup.Scene.Collections.Sort.followerCount
+            case .lastActive: L10nLookup.Scene.Collections.Sort.lastActive
+            }
+        }
+        
+        func sorted(_ accounts: [Mastodon.Entity.Account]) -> [Mastodon.Entity.Account] {
+            switch self {
+            case .dateAdded:
+                accounts // default sort already applied by the loader
+            case .alphabetical:
+                accounts.sorted { $0.displayNameWithFallback.localizedStandardCompare($1.displayNameWithFallback) == .orderedAscending }
+            case .lastActive:
+                accounts.sorted { ($0.lastStatusAt ?? .distantPast) > ($1.lastStatusAt ?? .distantPast) }
+            case .followerCount:
+                accounts.sorted { $0.followersCount > $1.followersCount }
+            }
+        }
+    }
 }
 
 enum CollectionChange {
@@ -328,5 +364,13 @@ extension Mastodon.Entity.PartialAccountWithAvatar {
         } else {
             return acct
         }
+    }
+}
+
+extension ContentConcealViewModel {
+    public static func newModelRespectingUserExpandSpoilersSetting(isSensitive: Bool) -> ContentConcealViewModel {
+        guard isSensitive else { return .alwaysShow }
+        let ignoreSensitive = AuthenticationServiceProvider.shared.activeUserPreferences.readingExpandSpoilers
+        return ContentConcealViewModel(initialHideText: !ignoreSensitive, initialHideMedia: !ignoreSensitive)
     }
 }

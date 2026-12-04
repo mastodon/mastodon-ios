@@ -1134,6 +1134,24 @@ public extension L10nLookup.Scene {
         public static func confirmRemoveAccountFromCollectionTitle(username: String) -> String {
             tr("Localizable-Collections", "Scene.Collections.confirmRemoveAccountFromCollectionTitle", username)
         }
+        
+        public struct Sort {
+            public static let sortBy: String =  {
+                tr("Localizable-Collections", "Scene.Collections.Sort.sortBy")
+            }()
+            public static let alphabetical: String =  {
+                tr("Localizable-Collections", "Scene.Collections.Sort.alphabetical")
+            }()
+            public static let lastActive: String =  {
+                tr("Localizable-Collections", "Scene.Collections.Sort.lastActive")
+            }()
+            public static let followerCount: String =  {
+                tr("Localizable-Collections", "Scene.Collections.Sort.followerCount")
+            }()
+            public static let dateAdded: String =  {
+                tr("Localizable-Collections", "Scene.Collections.Sort.dateAdded")
+            }()
+        }
     }
 }
 

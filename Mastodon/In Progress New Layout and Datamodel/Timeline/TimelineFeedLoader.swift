@@ -739,11 +739,15 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
             let accountsByID = response.accounts.reduce(into: [ Mastodon.Entity.Account.ID : Mastodon.Entity.Account ]()) { partialResult, account in
                 partialResult[account.id] = account
             }
-            let accounts: [TimelineItem] = collectionViewModel.displayedItems.compactMap { item in
-                guard let accountID = item.account_id, let account = accountsByID[accountID] else { return nil }
-                return timelineItem(fromAccount: account, suggestedBecause: nil)
-            }
-            newBatch = accounts
+            let accounts: [Mastodon.Entity.Account] = collectionViewModel.displayedItems
+                .sorted {
+                    $0.created_at < $1.created_at
+                }
+                .compactMap { item -> Mastodon.Entity.Account? in
+                    guard let accountID = item.account_id, let account = accountsByID[accountID] else { return nil }
+                    return account
+                }
+            newBatch = collectionViewModel.accountSortOrder.sorted(accounts).map { timelineItem(fromAccount: $0, suggestedBecause: nil) }
             newBatchBottomLoad = .nothingMoreToLoad
             newAsyncRefreshAvailable = nil
         case .discover(let discoverType):

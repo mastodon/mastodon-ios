@@ -102,6 +102,7 @@ import MastodonUI
         case activityFilterUpdated
         case mediaFilterUpdated
         case collectionsChanged
+        case collectionSortOrderChanged
         case myProfileReappeared(keepScrollPosition: Bool) // no pull to refresh available on profile, so we refetch on every appear
     }
     
@@ -544,6 +545,14 @@ import MastodonUI
         }
     }
     
+    func setCollectionSortOrder(_ sortOrder: CollectionViewModel.AccountSortOrder) {
+        guard let collectionViewModel = timeline.collectionViewModel, collectionViewModel.accountSortOrder != sortOrder else { return }
+        collectionViewModel.accountSortOrder = sortOrder
+        Task {
+            await forceReload(.collectionSortOrderChanged)
+        }
+    }
+    
     var isShowingDeletedCollection: Bool {
         currentDisplaySlice.contains { item in
             switch item {
@@ -575,7 +584,7 @@ import MastodonUI
         case .myProfileReappeared(keepScrollPosition: true):
             loadingState = .requestedReloadFromTop
             feedLoader.requestLoad(.newer)
-        case .myProfileReappeared(keepScrollPosition: false), .activityFilterUpdated, .mediaFilterUpdated:
+        case .myProfileReappeared(keepScrollPosition: false), .activityFilterUpdated, .mediaFilterUpdated, .collectionSortOrderChanged:
             loadingState = .initializing
             interactiveReloadTriggerModel.reset(triggered: true)
             feedLoader.requestLoad(.clearAndReload)

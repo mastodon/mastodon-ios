@@ -169,7 +169,7 @@ struct TimelineListView: View {
     @Environment(TimelineListViewModel.self) private var viewModel
     @Environment(TimelineQueryFilter.self) private var filterModel
     @Environment(AsyncRefreshViewModel.self) private var asyncRefreshViewModel
-    @Environment(ContentConcealViewModel.self) private var contentConcealModel
+    private var contentConcealModel: ContentConcealViewModel { viewModel.timeline.contentConcealModel }
     
     @State var _updatedGeometry: GeometryProxy?
     @State var _updatedScrollAnchor: TimelineItem?
@@ -651,6 +651,27 @@ struct TimelineListView: View {
         }
     }
     
+    @ViewBuilder func collectionSortMenu(_ collectionViewModel: CollectionViewModel) -> some View {
+        Menu {
+            Picker(L10nLookup.Scene.Collections.Sort.sortBy, selection: Binding(
+                get: { collectionViewModel.accountSortOrder },
+                set: { viewModel.setCollectionSortOrder($0) }
+            )) {
+                ForEach(CollectionViewModel.AccountSortOrder.allCases, id: \.self) { sortOrder in
+                    Text(sortOrder.title)
+                        .tag(sortOrder)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Text(L10nLookup.Scene.Collections.Sort.sortBy)
+                .frame(maxHeight: .infinity)
+        }
+        .menuStyle(.button)
+        .buttonStyle(.subtleCapsule(isLarge: false))
+        .accessibilityValue(collectionViewModel.accountSortOrder.title)
+    }
+    
     private func queueUpdates(geometry: GeometryProxy? = nil, visibleItems: [TimelineItem]? = nil, scrollAnchor: TimelineItem? = nil) {
         if let geometry {
             _updatedGeometry = geometry
@@ -1093,11 +1114,24 @@ struct TimelineListView: View {
                             .font(.largeTitle)
                             .fontWeight(.semibold)
                     }
-                    if let author = collectionViewModel.authorHandle {
-                        Text(L10nLookup.Scene.Collections.authorLabel(author))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                    HStack(spacing: standardPadding) {
+                        VStack(alignment: .leading, spacing: tinySpacing) {
+                            if let author = collectionViewModel.authorHandle {
+                                Text(L10nLookup.Scene.Collections.authorLabel(author))
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Text(L10nLookup.Scene.Collections.numberOfAccounts(collectionViewModel.itemCount))
+                                .font(.caption)
+                                .fontWeight(.semibold)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        if collectionViewModel.itemCount > 1, contentConcealModel.currentMode.isShowingTextContent {
+                            collectionSortMenu(collectionViewModel)
+                        }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 if case .neverConceal = contentConcealModel.currentMode, let description = collectionViewModel.collection.description, !description.isEmpty {
                     Text(description)
@@ -1116,9 +1150,6 @@ struct TimelineListView: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(L10nLookup.Scene.Collections.numberOfAccounts(collectionViewModel.itemCount))
-                    .fontWeight(.semibold)
-                    .foregroundStyle(.secondary)
             }
             .padding(.horizontal, standardPadding)
             .padding(.bottom, doublePadding)
@@ -1649,14 +1680,9 @@ extension MastodonTimelineType {
     @MainActor var contentConcealModel: ContentConcealViewModel {
         switch self {
         case .collection(let viewModel):
-            if viewModel.collection.sensitive == true {
-                let ignoreSensitive = AuthenticationServiceProvider.shared.activeUserPreferences.readingExpandSpoilers
-                return ContentConcealViewModel(initialHideText: !ignoreSensitive, initialHideMedia: !ignoreSensitive)
-            } else {
-                return ContentConcealViewModel.alwaysShow
-            }
+            viewModel.contentConcealModel
         default:
-            return ContentConcealViewModel.alwaysShow
+            ContentConcealViewModel.alwaysShow
         }
     }
 }
