@@ -216,8 +216,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Log Out"
+            "state" : "translated",
+            "value" : "Log uit"
           }
         },
         "pl" : {
@@ -838,8 +838,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Log out?"
+            "state" : "translated",
+            "value" : "Uitloggen?"
           }
         },
         "pl" : {
