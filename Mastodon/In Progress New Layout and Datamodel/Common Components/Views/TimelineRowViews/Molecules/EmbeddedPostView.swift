@@ -36,7 +36,7 @@ struct EmbeddedCollectionView: View {
     
     var body: some View {
         let contentWidth = max(0, layoutWidth - padding * 2)
-        CollectionRowView(contentWidth: contentWidth, includeMenu: false)
+        CollectionRowView(contentWidth: contentWidth, includeMenu: false, subtitle: .authorAndCount)
             .environment(viewModel)
             .frame(width: contentWidth)
             .padding(padding)

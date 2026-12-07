@@ -12,9 +12,31 @@ struct CollectionRowView: View {
     @Environment(CollectionViewModel.self) var viewModel
     let contentWidth: CGFloat
     let includeMenu: Bool
+    let subtitle: CollectionRowSubtitle
     var didChangeCollection: ((CollectionChange) -> Void)? = nil
     
+    enum CollectionRowSubtitle {
+        case authorAndCount // for use in contexts that can include collections by arbitrary authors
+        case countAndLastUpdateDate
+    }
+    
     let avatarSize = AvatarSize.extraSmall
+    
+    private var subtitleStrings: [String] {
+        switch subtitle {
+        case .authorAndCount:
+            [
+                viewModel.authorHandle.map { L10nLookup.Scene.Collections.authorLabel($0)},
+                L10nLookup.Scene.Collections.numberOfAccounts(viewModel.itemCount)
+            ].compactMap { $0 }
+            
+        case .countAndLastUpdateDate:
+            [
+                L10nLookup.Scene.Collections.numberOfAccounts(viewModel.itemCount),
+                viewModel.collection.updatedAt.map { L10nLookup.Scene.Collections.lastUpdated($0.localizedAbbreviatedSlowedTimeAgoSinceNow) }
+            ].compactMap { $0 }
+        }
+    }
     
     var body: some View {
         VStack(alignment: .gutterAlign, spacing: 0) {  // gutterAlign keeps the content properly aligned with the gap between avatar and content
@@ -40,14 +62,13 @@ struct CollectionRowView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(viewModel.collection.name ?? "")
                             .fontWeight(.semibold)
-                        if let author = viewModel.authorHandle {
-                            Text(L10nLookup.Scene.Collections.authorLabel(author))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                        
+                        ViewThatFits(in: .horizontal) {
+                            subtitleView(.horizontal)
+                            subtitleView(.vertical)
                         }
-                        Text(L10nLookup.Scene.Collections.numberOfAccounts(viewModel.itemCount))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)                       
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .alignmentGuide(.gutterAlign) { d in
@@ -82,6 +103,27 @@ struct CollectionRowView: View {
             HStack(spacing: avatarSpacing) {
                 avatar(atIndex: 2)
                 avatar(atIndex: 3)
+            }
+        }
+    }
+
+    @ViewBuilder func subtitleView(_ axis: Axis) -> some View {
+        switch axis {
+        case .horizontal:
+            HStack(spacing: tinySpacing) {
+                ForEach(Array(subtitleStrings.enumerated()), id: \.offset) { index, string in
+                    if index > 0 {
+                        Text("·")
+                            .accessibilityHidden(true)
+                    }
+                    Text(string)
+                }
+            }
+        case .vertical:
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(subtitleStrings.enumerated()), id: \.offset) { _, string in
+                    Text(string)
+                }
             }
         }
     }
@@ -161,11 +203,9 @@ struct CollectionRowView: View {
                     UIPasteboard.general.string = self.collection.url
                 }
             }
-        case .share(let urlString):
-            if let url = URL(string: urlString) {
-                ShareLink(item: url) {
-                    Label(L10nLookup.Scene.Collections.shareCollection, systemImage: "square.and.arrow.up")
-                }
+        case .share:
+            MastodonMenuAction.menuButton(systemImageName: "square.and.arrow.up", text: L10nLookup.Scene.Collections.shareCollection) {
+                navigator.presentSheet(.shareCollection(self), afterDeconflictionDelay: true)
             }
         case .navigationalAction(let navAction):
             let domainName: String? = {

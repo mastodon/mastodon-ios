@@ -74,6 +74,18 @@ public struct L10nLookup {
                 let result = tr("Localizable", "Common.Controls.EditProfileButton")
                 return result
             }()
+            
+            public struct Share {
+                public static let linkCopied: String =  {
+                    tr("Localizable-CommonControls", "Common.Controls.Share.linkCopied")
+                }()
+                public static let postOnMastodon: String = {
+                    tr("Localizable-CommonControls", "Common.Controls.Share.postOnMastodon")
+                }()
+                public static let shareTo: String = {
+                   tr("Localizable-CommonControls", "Common.Controls.Share.shareTo")
+                }()
+            }
         }
     }
     
@@ -1097,6 +1109,9 @@ public extension L10nLookup.Scene {
             let result = tr("Localizable-Collections", "Scene.Collections.numberOfAccounts", count)
             return result
         }
+        public static func lastUpdated(_ date: String) -> String {
+            tr("Localizable-Collections", "Scene.Collections.lastUpdated", date)
+        }
         public static let youAreFeaturedInThisCollection: String = {
             let result = tr("Localizable-Collections", "Scene.Collections.youAreFeaturedInThisCollection")
             return result
@@ -1150,6 +1165,15 @@ public extension L10nLookup.Scene {
             }()
             public static let dateAdded: String =  {
                 tr("Localizable-Collections", "Scene.Collections.Sort.dateAdded")
+            }()
+        }
+        
+        public struct Share {
+            public static let postTextForMyCollection: String = {
+               tr("Localizable-Collections", "Scene.Collections.Share.postTextForMyCollection")
+            }()
+            public static let postTextForOtherCollection: String = {
+               tr("Localizable-Collections", "Scene.Collections.Share.postTextForOtherCollection")
             }()
         }
     }

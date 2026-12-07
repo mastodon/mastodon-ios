@@ -3742,6 +3742,18 @@
         }
       }
     },
+    "Scene.Collections.lastUpdated" : {
+      "comment" : "label showing when the collection was last changed, using a system-localized date like “3 min. ago”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last updated: %1$(timeAgo)@"
+          }
+        }
+      }
+    },
     "Scene.Collections.newCollectionButton" : {
       "comment" : "button text",
       "extractionState" : "manual",
@@ -6670,8 +6682,32 @@
         }
       }
     },
+    "Scene.Collections.Share.postTextForMyCollection" : {
+      "comment" : "Starter text for a new post sharing your own collection. Link to the collection follows after a blank line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check out my collection:"
+          }
+        }
+      }
+    },
+    "Scene.Collections.Share.postTextForOtherCollection" : {
+      "comment" : "Starter text for a new post sharing someone else’s collection. Link to the collection follows after a blank line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check out this cool collection:"
+          }
+        }
+      }
+    },
     "Scene.Collections.shareCollection" : {
-      "comment" : "menu option",
+      "comment" : "menu option, VoiceOver label of the share button, and title of the share sheet",
       "extractionState" : "manual",
       "localizations" : {
         "an" : {

@@ -214,6 +214,11 @@ enum MastodonNavigationDestination: Identifiable {
             if let authenticationBox {
                 DonationFlowView(authenticationBox: authenticationBox, campaign: nil, presentationSource: .menu)
             }
+            
+        case .shareCollection(let collectionViewModel):
+            CollectionShareSheet()
+                .environment(collectionViewModel)
+                .environment(self)
         }
     }
     
@@ -564,6 +569,7 @@ enum MastodonSheet: Identifiable {
     case contentUrl(ContentURL)
     case notificationPolicy(NotificationPolicyViewModel)
     case makeDonation
+    case shareCollection(CollectionViewModel)
     
     var id: String {
         switch self {
@@ -587,6 +593,8 @@ enum MastodonSheet: Identifiable {
             return "notification-policy"
         case .makeDonation:
             return "make-donation"
+        case .shareCollection(let viewModel):
+            return "share-collection-\(viewModel.id)"
         }
     }
 }

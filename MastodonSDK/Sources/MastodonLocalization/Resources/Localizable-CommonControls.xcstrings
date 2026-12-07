@@ -185,13 +185,13 @@
             "value" : "%(used)lld/%(limit)lld characters"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%(used)lld/%(limit)lld characters"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%(used)lld/%(limit)lld characters"
@@ -496,13 +496,13 @@
             "value" : "Tip: try to keep this short, under %1$(limit)lld characters is best"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Tip: try to keep this short, under %1$(limit)lld characters is best"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Tip: try to keep this short, under %1$(limit)lld characters is best"
@@ -808,13 +808,13 @@
             "value" : "Tugna"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Image"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Image"
@@ -1119,16 +1119,16 @@
             "value" : "Issin ugar"
           }
         },
-        "kmr-TR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bêtir fêr bibe"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "더 알아보기"
+          }
+        },
+        "ku-TR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bêtir fêr bibe"
           }
         },
         "lt" : {
@@ -1243,6 +1243,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "了解更多"
+          }
+        }
+      }
+    },
+    "Common.Controls.Share.linkCopied" : {
+      "comment" : "VoiceOver announcement after a link is copied",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link copied"
+          }
+        }
+      }
+    },
+    "Common.Controls.Share.postOnMastodon" : {
+      "comment" : "share sheet button that opens the composer with pre-filled text to share the current item",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post on Mastodon"
+          }
+        }
+      }
+    },
+    "Common.Controls.Share.shareTo" : {
+      "comment" : "share sheet button that opens the system share sheet with a link to the current item",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share to…"
           }
         }
       }
@@ -1431,13 +1467,13 @@
             "value" : "%1$(limit)lld characters"
           }
         },
-        "kmr-TR" : {
+        "ko" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$(limit)lld characters"
           }
         },
-        "ko" : {
+        "ku-TR" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$(limit)lld characters"

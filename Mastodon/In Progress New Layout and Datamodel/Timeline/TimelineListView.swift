@@ -635,7 +635,14 @@ struct TimelineListView: View {
     }
     
     @ToolbarContentBuilder private func singleCollectionToolbar(_ collectionViewModel: CollectionViewModel) -> some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            Button {
+                navigator.presentSheet(.shareCollection(collectionViewModel), afterDeconflictionDelay: false)
+            } label: {
+                Image(systemName: "square.and.arrow.up")
+            }
+            .accessibilityLabel(L10nLookup.Scene.Collections.shareCollection)
+            
             collectionViewModel.menuButton(
                 isFullCollectionView: true,
                 navigator: navigator,
@@ -865,6 +872,7 @@ struct TimelineListView: View {
                 case .collection(let collectionViewModel):
                     CollectionRowView(contentWidth: contentWidth,
                                       includeMenu: true,
+                                      subtitle: viewModel.timeline.collectionRowSubtitle,
                                       didChangeCollection: { [weak viewModel = viewModel] _ in
                         viewModel?.collectionsDidChange()
                     })
@@ -1403,6 +1411,17 @@ extension MastodonTimelineType {
             true
         default:
             false
+        }
+    }
+}
+
+extension MastodonTimelineType {
+    var collectionRowSubtitle: CollectionRowView.CollectionRowSubtitle {
+        switch self {
+        case .collections, .featuredItems:
+                .countAndLastUpdateDate // every collection in the list will have the same author, so don't repeat that info
+        default:
+                .authorAndCount // author is independent of the location where it is displayed and therefore is useful info
         }
     }
 }
