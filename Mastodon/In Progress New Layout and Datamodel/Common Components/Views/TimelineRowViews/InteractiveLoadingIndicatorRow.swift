@@ -102,17 +102,19 @@ import MastodonCore
     }
     
     func progressTowardsTrigger(withScrollGeometry scrollGeometry: ScrollGeometry) -> Double {
-        let pullDistanceToTrigger: CGFloat = 60
+        let overscrollToStartProgress: CGFloat = -10
+        let overscrollToTrigger: CGFloat = 100
         let offsetWhenRestingAtTopOfContent = -scrollGeometry.contentInsets.top
-        let offsetWhenRestingAtBottomOfContent = scrollGeometry.contentSize.height + scrollGeometry.contentInsets.bottom - scrollGeometry.containerSize.height
+        let offsetWhenRestingAtBottomOfContent = scrollGeometry.contentSize.height - scrollGeometry.containerSize.height - scrollGeometry.contentInsets.top
         let restingEndOffset = max(offsetWhenRestingAtTopOfContent /*this will win for content that is shorter than the screen*/, offsetWhenRestingAtBottomOfContent)
         let overscroll = scrollGeometry.contentOffset.y - restingEndOffset
-        if overscroll >= pullDistanceToTrigger {
+        if overscroll >= overscrollToTrigger {
             return 1
-        } else if overscroll <= 0 {
+        } else if overscroll <= overscrollToStartProgress {
             return 0
         } else {
-            return floor((overscroll / pullDistanceToTrigger) * 100) / 100
+            let progress = (overscroll - overscrollToStartProgress) / (overscrollToTrigger - overscrollToStartProgress)
+            return floor(progress * 100) / 100
         }
     }
     
@@ -127,7 +129,7 @@ import MastodonCore
     let totalSteps: Double = 8
     let singleStepPercentage: Double = 0.125
     func steppedProgress(_ progress: Double) -> Double {
-        let currentStep = ceil(progress / singleStepPercentage)
+        let currentStep = floor(progress / singleStepPercentage)
         let result = currentStep * singleStepPercentage
         return result
     }
@@ -188,7 +190,7 @@ struct InteractiveLoadingIndicatorRow: View {
                 }
                 Spacer()
             }
-            .padding(EdgeInsets(top: 100, leading: 0, bottom: 100, trailing: 0))
+            .padding(EdgeInsets(top: 50, leading: 0, bottom: 50, trailing: 0))
         }
     }
     
