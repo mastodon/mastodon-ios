@@ -224,6 +224,7 @@ import MastodonUI
         feedLoaderIsFetchingSubscription?.cancel()
         loadingState = .untracked
         currentDisplaySlice = ArraySlice([.loadingIndicator])
+        feedIsEmpty = false // show spinner while new list loads, not previous empty state
         Task {
             await doInitialLoad(navigator: navigator)
         }

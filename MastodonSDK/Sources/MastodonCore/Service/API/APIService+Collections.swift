@@ -10,11 +10,26 @@ import MastodonSDK
 extension APIService {
     
     public func collections(
-        accountID: Mastodon.Entity.Account.ID,
+        authoredBy accountID: Mastodon.Entity.Account.ID,
         authenticationBox: MastodonAuthenticationBox
     ) async throws -> Mastodon.Response.Content<Mastodon.Entity.CollectionsList> {
         let authorization = authenticationBox.userAuthorization
-        let response = try await Mastodon.API.Collections.getCollectionsFromAccount(
+        let response = try await Mastodon.API.Collections.getCollectionsAuthoredByAccount(
+            session: session,
+            domain: authenticationBox.domain,
+            accountID: accountID,
+            authorization: authorization
+        )
+        
+        return response
+    }
+    
+    public func collections(
+        featuring accountID: Mastodon.Entity.Account.ID,
+        authenticationBox: MastodonAuthenticationBox
+    ) async throws ->  Mastodon.Response.Content<Mastodon.Entity.CollectionsList> {
+        let authorization = authenticationBox.userAuthorization
+        let response = try await Mastodon.API.Collections.getCollectionsFeaturingAccount(
             session: session,
             domain: authenticationBox.domain,
             accountID: accountID,

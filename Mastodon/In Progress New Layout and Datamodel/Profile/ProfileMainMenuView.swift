@@ -47,7 +47,7 @@ struct ProfileMainMenuView: View {
         }
         // Settings
         menuRow(L10n.Common.Controls.Actions.settings, icon: .image(Image(phosphor: .gear))) {
-            navigator.presentSheet(.settings, afterDeconflictionDelay: false)
+            navigator.presentSheet(.settings(), afterDeconflictionDelay: false)
         }
     }
     
@@ -55,7 +55,7 @@ struct ProfileMainMenuView: View {
     @ViewBuilder private var contentButtons: some View {
         if let currentUser = authenticationObserver.currentActiveUser, collectionsAreAvailable {
             // Collections
-            timelineRow(.collections(curatedByUserID: currentUser.userID), image: Image(phosphor: .circlesFour))
+            timelineRow(.collections(.createdBy, userID: currentUser.userID), image: Image(phosphor: .circlesFour))
         }
         // Favourited Posts
         timelineRow(.myFavorites, image: Image(phosphor: .heart))

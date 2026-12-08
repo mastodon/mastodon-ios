@@ -1153,6 +1153,22 @@ public extension L10nLookup.Scene {
             tr("Localizable-Collections", "Scene.Collections.confirmRemoveAccountFromCollectionTitle", username)
         }
         
+        public static let createdByYou: String = {
+           tr("Localizable-Collections", "Scene.Collections.createdByYou")
+        }()
+        public static let featuringYou: String = {
+            tr("Localizable-Collections", "Scene.Collections.featuringYou")
+        }()
+        public static let notFeaturedYet: String = {
+            tr("Localizable-Collections", "Scene.Collections.notFeaturedYet")
+        }()
+        public static func notDiscoverable(settingName: String, screenName: String) -> String {
+            tr("Localizable-Collections", "Scene.Collections.notDiscoverable", settingName, screenName)
+        }
+        public static let goToSettings: String = {
+           tr("Localizable-Collections", "Scene.Collections.goToSettings")
+        }()
+        
         public struct Sort {
             public static let sortBy: String =  {
                 tr("Localizable-Collections", "Scene.Collections.Sort.sortBy")

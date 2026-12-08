@@ -46,9 +46,13 @@ struct SettingsNavigationView: View {
     @State private var navigator: MastodonNavigationRouter
     @State private var authBox: MastodonAuthenticationBox
     
-    init(authenticationBox: MastodonAuthenticationBox) {
+    init(authenticationBox: MastodonAuthenticationBox, initialDestination: SettingsDestinationType? = nil) {
         self.authBox = authenticationBox
-        navigator = MastodonNavigationRouter(authenticationBox: authenticationBox)
+        let navigator = MastodonNavigationRouter(authenticationBox: authenticationBox)
+        if let initialDestination {
+            navigator.navigationPath = [.settings(initialDestination)]
+        }
+        self.navigator = navigator
     }
     
     var body: some View {

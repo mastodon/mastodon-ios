@@ -198,9 +198,9 @@ enum MastodonNavigationDestination: Identifiable {
             SafariView(url: url.url)
                 .presentationBackground(.clear)
             
-        case .settings:
+        case .settings(let initialDestination):
             if let authenticationBox {
-                SettingsNavigationView(authenticationBox: authenticationBox)
+                SettingsNavigationView(authenticationBox: authenticationBox, initialDestination: initialDestination)
             }
             
         case .profileEditingSheet(let profileEditType):
@@ -562,7 +562,7 @@ enum MastodonSheet: Identifiable {
     case timelineSheet(MastodonTimelineSheet)
     case profileEditingSheet(ProfileEditDestinationType)
     case modalCompose(ComposeViewModel, ComposeContentViewModel?)
-    case settings
+    case settings(opening: SettingsDestinationType? = nil)
     case report(ReportViewModel)
     case welcome
     case pendingRegistration(MastodonAuthenticationBox)

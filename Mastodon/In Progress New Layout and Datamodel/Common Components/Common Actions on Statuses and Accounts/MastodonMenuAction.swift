@@ -282,7 +282,7 @@ extension MastodonNavigationRouter {
             let composeModel = ComposeViewModel(authenticationBox: authBox, composeContext: composeContext, destination: .topLevel)
             presentSheet(.modalCompose(composeModel, nil), afterDeconflictionDelay: true)
         case .myAccountSettings:
-            presentSheet(.settings, afterDeconflictionDelay: true)
+            presentSheet(.settings(), afterDeconflictionDelay: true)
         case .myBookmarks:
             push(.timeline(.myBookmarks))
         case .myFavorites:

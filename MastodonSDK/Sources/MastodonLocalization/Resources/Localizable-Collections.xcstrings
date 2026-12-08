@@ -3118,6 +3118,18 @@
         }
       }
     },
+    "Scene.Collections.createdByYou" : {
+      "comment" : "picker option (keep it short) to show collections created by you",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created by you"
+          }
+        }
+      }
+    },
     "Scene.Collections.deleteCollection" : {
       "comment" : "menu option",
       "extractionState" : "manual",
@@ -3426,6 +3438,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刪除收藏名單"
+          }
+        }
+      }
+    },
+    "Scene.Collections.featuringYou" : {
+      "comment" : "picker option (keep it short) to show collections that include you",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Featuring you"
+          }
+        }
+      }
+    },
+    "Scene.Collections.goToSettings" : {
+      "comment" : "Button to open the relevant section of settings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Settings"
           }
         }
       }
@@ -4062,6 +4098,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新收藏名單"
+          }
+        }
+      }
+    },
+    "Scene.Collections.notDiscoverable" : {
+      "comment" : "Message shown when you have `setting` turned off, meaning that you cannot be added to any collections. ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow people to add you to collections by turning on “%1$(setting)@” in “%2$(settingScreenTitle)@”"
+          }
+        }
+      }
+    },
+    "Scene.Collections.notFeaturedYet" : {
+      "comment" : "Message shown when the “Featuring you” page of collections is empty",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have not been added to any collections yet."
           }
         }
       }

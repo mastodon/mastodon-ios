@@ -78,7 +78,12 @@ public enum DiscoveryType: Equatable {
         self.trimmedSearchString = trimmedSearchString
     }
 }
-                                
+
+public enum CollectionListScope: String {
+    case createdBy
+    case featuring
+}
+
 public enum MastodonTimelineType: Identifiable, Equatable {
     case homeTimeline
     case myBookmarks
@@ -94,7 +99,7 @@ public enum MastodonTimelineType: Identifiable, Equatable {
     case search(SearchQueryModel)
     case userPosts(userID: String, queryFilter: TimelineQueryFilter)
     case featuredItems(userID: String)
-    case collections(curatedByUserID: String)
+    case collections(CollectionListScope, userID: String)
     case followers(ofUserId: String)
     case accountsFollowed(byUserId: String)
     case familiarFollowers(Mastodon.Entity.Account.ID)
@@ -122,7 +127,7 @@ public enum MastodonTimelineType: Identifiable, Equatable {
         case .search(let model): "search-\(model.id)"
         case .userPosts(userID: let userID, _): "userPosts-\(userID)"
         case .featuredItems(let userID): "featured-by_\(userID)"
-        case .collections(let curatedByUserID): "collections-curatedBy_\(curatedByUserID)"
+        case .collections(let scope, let userID): "collections-\(scope.rawValue)_\(userID)"
         case .followers(let ofUserId): "followersOf-\(ofUserId)"
         case .accountsFollowed(let byUserId): "followedBy-\(byUserId)"
         case .familiarFollowers(let accountID): "familiarFollowers-\(accountID)"
@@ -626,9 +631,14 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
             return TimelineItem.link(link)
         }
         
-        func collections(curatedBy userID: String) async throws -> [TimelineItem] {
+        func collections(_ scope: CollectionListScope, userID: String) async throws -> [TimelineItem] {
             guard authenticatedUser.authentication.instanceConfiguration?.isAvailable(.collections) == true else { return [] }
-            let response = try await APIService.shared.collections(accountID: userID, authenticationBox: authenticatedUser)
+            let response = switch scope {
+            case .createdBy:
+                try await APIService.shared.collections(authoredBy: userID, authenticationBox: authenticatedUser)
+            case .featuring:
+                try await APIService.shared.collections(featuring: userID, authenticationBox: authenticatedUser)
+            }
             let partialAccounts = response.value.partialAccounts ?? []
             return response.value.collections.map { collection in
                 timelineItem(fromCollection: collection, partialAccounts: partialAccounts)
@@ -941,15 +951,15 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
                 }
             }()
             let accounts = accountsResponse.value.map { timelineItem(fromAccount: $0, suggestedBecause: nil) }
-            let usersCollections: [TimelineItem] = (try? await collections(curatedBy: userID)) ?? []
+            let usersCollections: [TimelineItem] = (try? await collections(.createdBy, userID: userID)) ?? []
             newBatch = {
                 return (accounts.isEmpty ? [] : ([.heading(L10nLookup.Scene.Profile.FeaturedTab.accountsHeading)] + accounts)) + (usersCollections.isEmpty ? [] : ([.heading(L10nLookup.Scene.Profile.FeaturedTab.collectionsHeading)] + usersCollections))
             }()
             newBatchBottomLoad = .nothingMoreToLoad
             newAsyncRefreshAvailable = nil
             
-        case .collections(let curatedByUserID):
-            newBatch = try await collections(curatedBy: curatedByUserID)
+        case .collections(let scope, let userID):
+            newBatch = try await collections(scope, userID: userID)
             newBatchBottomLoad = .nothingMoreToLoad
             newAsyncRefreshAvailable = nil
             

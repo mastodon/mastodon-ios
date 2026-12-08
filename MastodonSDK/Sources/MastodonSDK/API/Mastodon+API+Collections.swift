@@ -36,7 +36,7 @@ extension Mastodon.API.Collections {
     ///   - accountID: account id that would have created the collections
     ///   - authorization: User token
     /// - Returns: `AnyPublisher` contains `[Mastodon.Entity.Collection]` nested in the response
-    public static func getCollectionsFromAccount(
+    public static func getCollectionsAuthoredByAccount(
         session: URLSession,
         domain: String,
         accountID: Mastodon.Entity.Account.ID,
@@ -47,6 +47,40 @@ extension Mastodon.API.Collections {
             authorization: authorization
         )
         RateLimitViewModel.shared.didMakeRequest("collections list for account \(accountID)")
+        let (data, response) = try await session.data(for: request)
+        let value = try Mastodon.API.decode(
+            type: Mastodon.Entity.CollectionsList.self, from: data,
+            response: response)
+        
+        return Mastodon.Response.Content(value: value, response: response)
+    }
+    
+    /// Get a list of collections featuring a particular account
+    ///
+    /// - Since: 4.6.0
+    /// - Version: 4.6.0
+    /// # Last Update
+    ///   2026/12/08
+    /// # Reference
+    /// [Document](https://docs.joinmastodon.org/methods/collections/#in_collections)
+    /// - Parameters:
+    ///   - session: `URLSession`
+    ///   - domain: Mastodon instance domain. e.g. "example.com"
+    ///   - accountID: the id of the featured account (should be the current active user)
+    ///   - authorization: User token
+    /// - Returns: `AnyPublisher` contains `[Mastodon.Entity.Collection]` nested in the response
+    public static func getCollectionsFeaturingAccount(
+        session: URLSession,
+        domain: String,
+        accountID: Mastodon.Entity.Account.ID,
+        authorization: Mastodon.API.OAuth.Authorization
+    ) async throws -> Mastodon.Response.Content<Mastodon.Entity.CollectionsList> {
+        let url = Mastodon.API.endpointURL(domain: domain)
+            .appendingPathComponent("accounts")
+            .appendingPathComponent(accountID)
+            .appendingPathComponent("in_collections")
+        let request = Mastodon.API.get(url: url, authorization: authorization)
+        RateLimitViewModel.shared.didMakeRequest("collections featuring \(accountID)")
         let (data, response) = try await session.data(for: request)
         let value = try Mastodon.API.decode(
             type: Mastodon.Entity.CollectionsList.self, from: data,

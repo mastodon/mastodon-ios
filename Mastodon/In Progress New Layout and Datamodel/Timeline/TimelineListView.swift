@@ -198,6 +198,12 @@ struct TimelineListView: View {
                         }
                         .padding(EdgeInsets(top: doublePadding, leading: 0, bottom: doublePadding, trailing: 0))
                     default:
+                        VStack(spacing: 0) {
+                            if case .collections = viewModel.timeline {
+                                fixedHeader(geoWidth: min(maxFeedContentWidth, geo.size.width))
+                                    .frame(maxWidth: maxFeedContentWidth)
+                                    .frame(maxWidth: .infinity)
+                            }
                         ScrollView(showsIndicators: false) {
                             VStack(spacing: 0) {
                                 Asset.Asset.emptyStateMastodon.swiftUIImage
@@ -223,12 +229,13 @@ struct TimelineListView: View {
                         }
                         .ignoresSafeArea(.container, edges: .horizontal)
                         .nestedScrollview(viewModel.timeline.isInNestedScrollview ? .inner : .notNested)
-                            .onScrollPhaseChange({ oldPhase, newPhase in
-                                let isNowScrolling = newPhase != .idle
-                                if isNowScrolling != viewModel.isCurrentlyScrolling {
-                                    viewModel.isCurrentlyScrolling = isNowScrolling
-                                }
-                            })
+                        .onScrollPhaseChange({ oldPhase, newPhase in
+                            let isNowScrolling = newPhase != .idle
+                            if isNowScrolling != viewModel.isCurrentlyScrolling {
+                                viewModel.isCurrentlyScrolling = isNowScrolling
+                            }
+                        })
+                    }
                     }
                 } else {
                     VStack(alignment: .leading, spacing: 0) {
@@ -382,7 +389,9 @@ struct TimelineListView: View {
         switch timeline {
         case .homeTimeline:
             return nil
-        case .featuredItems(userID: let userID), .collections(let userID):
+        case .collections(.featuring, _):
+            return L10nLookup.Scene.Collections.notFeaturedYet
+        case .featuredItems(userID: let userID), .collections(.createdBy, let userID):
             guard viewModel.currentRelationship(to: userID)?.isMe != true else {
                 if AuthenticationServiceProvider.shared.currentActiveUser.value?.authentication.instanceConfiguration?.isAvailable(.collections) == true {
                     return L10nLookup.Timeline.EmptyState.showcaseYourFavoriteAccounts
@@ -438,8 +447,10 @@ struct TimelineListView: View {
     
     private func emptyStateSecondaryMessage(_ timeline: MastodonTimelineType) -> String? {
         switch timeline {
-        case .collections(let curatedByUserID):
-            guard viewModel.currentRelationship(to: curatedByUserID)?.isMe == true else { return nil }
+        case .collections(.featuring, _):
+            return nil
+        case .collections(.createdBy, let userID):
+            guard viewModel.currentRelationship(to: userID)?.isMe == true else { return nil }
             if viewModel.authenticatedUser?.authentication.instanceConfiguration?.isAvailable(.collections) == true {
                 return L10nLookup.Scene.Collections.collectionsExplainerShort
             } else {
@@ -570,8 +581,10 @@ struct TimelineListView: View {
             EmptyView()
         case .collection:
             EmptyView()
-        case .collections(let curatedByUserID):
-            if canCreateCollections(curatedBy: curatedByUserID) {
+        case .collections(.featuring, _):
+            EmptyView()
+        case .collections(.createdBy, let userID):
+            if canCreateCollections(curatedBy: userID) {
                 Button {
                     pushCreateNewCollection()
                 } label: {
@@ -609,8 +622,8 @@ struct TimelineListView: View {
     }
     
     @ToolbarContentBuilder private var timelineToolbar: some ToolbarContent {
-        if case .collections(let curatedBy) = viewModel.timeline {
-            collectionsListToolbar(curatedBy: curatedBy)
+        if case .collections(.createdBy, let userID) = viewModel.timeline {
+            collectionsListToolbar(curatedBy: userID)
         } else if case .collection(let collectionViewModel) = viewModel.timeline { singleCollectionToolbar(collectionViewModel)
         }
     }
@@ -1162,6 +1175,27 @@ struct TimelineListView: View {
             .padding(.horizontal, standardPadding)
             .padding(.bottom, doublePadding)
             .frame(maxWidth: .infinity, alignment: .leading)
+        case .collections(let scope, let userID):
+            if canCreateCollections(curatedBy: userID) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Picker(L10nLookup.Scene.Profile.FeaturedTab.collectionsHeading, selection: Binding(
+                        get: { scope },
+                        set: { viewModel.setTimeline(.collections($0, userID: userID), navigator: navigator) }
+                    )) {
+                        Text(L10nLookup.Scene.Collections.createdByYou)
+                            .tag(CollectionListScope.createdBy)
+                        Text(L10nLookup.Scene.Collections.featuringYou)
+                            .tag(CollectionListScope.featuring)
+                    }
+                    .pickerStyle(.segmented)
+                    
+                    if scope == .featuring, let authBox = viewModel.authenticatedUser {
+                        CollectionDiscoverabilityNotice(authBox: authBox)
+                    }
+                }
+                .padding(.horizontal, doublePadding)
+                .padding(.vertical, standardPadding)
+            }
         default:
             EmptyView()
         }
@@ -1418,7 +1452,7 @@ extension MastodonTimelineType {
 extension MastodonTimelineType {
     var collectionRowSubtitle: CollectionRowView.CollectionRowSubtitle {
         switch self {
-        case .collections, .featuredItems:
+        case .collections(.createdBy, _), .featuredItems:
                 .countAndLastUpdateDate // every collection in the list will have the same author, so don't repeat that info
         default:
                 .authorAndCount // author is independent of the location where it is displayed and therefore is useful info
@@ -1702,6 +1736,55 @@ extension MastodonTimelineType {
             viewModel.contentConcealModel
         default:
             ContentConcealViewModel.alwaysShow
+        }
+    }
+}
+
+private struct CollectionDiscoverabilityNotice: View {
+    @Environment(MastodonNavigationRouter.self) private var navigator
+    let authBox: MastodonAuthenticationBox
+    @State private var isDiscoverable: Bool?
+
+    init(authBox: MastodonAuthenticationBox) {
+        self.authBox = authBox
+        _isDiscoverable = State(initialValue: authBox.cachedAccount.map { $0.discoverable == true })
+    }
+    
+    var body: some View {
+        VStack(alignment: .leading) {
+            if isDiscoverable == false {
+                VStack(alignment: .leading, spacing: standardPadding) {
+                    Text(L10nLookup.Scene.Collections.notDiscoverable(settingName: L10n.Scene.Settings.PrivacySafety.suggestMyAccountToOthers, screenName: L10n.Scene.Settings.Overview.privacySafety))
+                        .font(.subheadline)
+                
+                    Button(L10nLookup.Scene.Collections.goToSettings) {
+                        navigator.presentSheet(.settings(opening: .privacyAndSafety), afterDeconflictionDelay: false)
+                    }
+                    .buttonStyle(.prominentCapsule(isLarge: true))
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background {
+                    RoundedRectangle(cornerRadius: CornerRadius.large)
+                        .fill(Asset.Colors.FigmaToken.bgBrandSoftest.swiftUIColor)
+                }
+                .padding(.top, standardPadding)
+                .transition(.move(edge: .top))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .clipped() // to make the animation look right
+        .task {
+            guard let account = try? await APIService.shared.accountInfo(authBox) else { return }
+            withAnimation {
+                isDiscoverable = account.discoverable == true
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .userFetched).receive(on: DispatchQueue.main)) { _ in
+            guard let account = authBox.cachedAccount else { return }
+            withAnimation {
+                isDiscoverable = account.discoverable == true
+            }
         }
     }
 }
