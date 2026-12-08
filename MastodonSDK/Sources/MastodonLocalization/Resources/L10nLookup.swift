@@ -1137,6 +1137,9 @@ public extension L10nLookup.Scene {
         public static let shareCollection: String = {
             tr("Localizable-Collections", "Scene.Collections.shareCollection")
         }()
+        public static let shareNewCollection: String = {
+           tr("Localizable-Collections", "Scene.Collections.shareNewCollection")
+        }()
         public static let deleteCollection: String = {
            tr("Localizable-Collections", "Scene.Collections.deleteCollection")
         }()

@@ -7018,6 +7018,18 @@
         }
       }
     },
+    "Scene.Collections.shareNewCollection" : {
+      "comment" : "Title of share sheet shown after creating a new collection",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share your new collection!"
+          }
+        }
+      }
+    },
     "Scene.Collections.Sort.alphabetical" : {
       "comment" : "menu option for A-Z sorting of accounts ",
       "extractionState" : "manual",

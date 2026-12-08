@@ -304,13 +304,24 @@ private extension CreateCollectionViewModel {
             accountIDs: accounts.map { $0.account.id }
         )
         do {
-            _ = try await APIService.shared.createCollection(query, authenticationBox: authBox)
+            let newCollection = try await APIService.shared.createCollection(query, authenticationBox: authBox).value
             didChangeCollection?()
             
             navigator.popCreateCollectionFlow(self)
+            
+            navigator.presentSheet(.shareCollection(shareableModel(for: newCollection), isNewCollection: true), afterDeconflictionDelay: true)
         } catch {
             navigator.didReceiveError(error)
         }
+    }
+    
+    private func shareableModel(for newCollection: Mastodon.Entity.Collection) -> CollectionViewModel {
+        let model = CollectionViewModel(collection: newCollection)
+        if let me = authBox.cachedAccount {
+            model.updateAuthorAccount(MastodonAccount.fromEntity(me, authenticatedDomain: authBox.domain))
+        }
+        model.updateAvatarUrls(accounts.map { $0.account as AccountInfo })
+        return model
     }
     
     private func doPushNewDetails(_ collectionID: Mastodon.Entity.Collection.ID, navigator: MastodonNavigationRouter) async throws {

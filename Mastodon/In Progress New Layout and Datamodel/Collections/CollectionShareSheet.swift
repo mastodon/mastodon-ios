@@ -8,11 +8,12 @@ import MastodonLocalization
 struct CollectionShareSheet: View {
     @Environment(MastodonNavigationRouter.self) private var navigator
     @Environment(CollectionViewModel.self) private var viewModel
+    var isNewCollection = false
     @State private var contentHeight: CGFloat = 320 // to set the correct detents
     
     var body: some View {
         VStack(alignment: .leading, spacing: doublePadding) {
-            Text(L10nLookup.Scene.Collections.shareCollection)
+            Text(isNewCollection ? L10nLookup.Scene.Collections.shareNewCollection : L10nLookup.Scene.Collections.shareCollection)
                 .font(.title3)
                 .fontWeight(.semibold)
                 .accessibilityAddTraits(.isHeader)

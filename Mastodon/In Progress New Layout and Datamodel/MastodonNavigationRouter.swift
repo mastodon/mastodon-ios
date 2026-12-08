@@ -215,8 +215,8 @@ enum MastodonNavigationDestination: Identifiable {
                 DonationFlowView(authenticationBox: authenticationBox, campaign: nil, presentationSource: .menu)
             }
             
-        case .shareCollection(let collectionViewModel):
-            CollectionShareSheet()
+        case .shareCollection(let collectionViewModel, let isNewCollection):
+            CollectionShareSheet(isNewCollection: isNewCollection)
                 .environment(collectionViewModel)
                 .environment(self)
         }
@@ -569,7 +569,7 @@ enum MastodonSheet: Identifiable {
     case contentUrl(ContentURL)
     case notificationPolicy(NotificationPolicyViewModel)
     case makeDonation
-    case shareCollection(CollectionViewModel)
+    case shareCollection(CollectionViewModel, isNewCollection: Bool = false)
     
     var id: String {
         switch self {
@@ -593,7 +593,7 @@ enum MastodonSheet: Identifiable {
             return "notification-policy"
         case .makeDonation:
             return "make-donation"
-        case .shareCollection(let viewModel):
+        case .shareCollection(let viewModel, _):
             return "share-collection-\(viewModel.id)"
         }
     }
