@@ -558,6 +558,13 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
         var newAccountModels = [Mastodon.Entity.Account.ID : AccountRowViewModel]()
         var newCollectionModels = [Mastodon.Entity.Collection.ID : CollectionViewModel]()
         var newHashtagModels = [String : HashtagRowViewModel]()
+        var myAvatarInResults: URL? // these posts might include an updated avatar for your account, which otherwise won't be fetched for up to 24 hours
+        func checkMyAvatar(in post: GenericMastodonPost) {
+            let boostedAuthor = (post as? MastodonBoostPost)?.boostedPost.metaData.author
+            for author in [post.metaData.author, boostedAuthor].compactMap({ $0 }) where author.id == authenticatedUser.userID {
+                myAvatarInResults = author.displayInfo.avatarUrl
+            }
+        }
         
         func timelineItem(fromStatus status: Mastodon.Entity.Status, isPinned: Bool) -> TimelineItem {
             let post = GenericMastodonPost.fromStatus(status, authenticatedDomain: authenticatedUser.domain)
@@ -568,6 +575,7 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
             return timelineItem(fromPost: post, isPinned: false, isOriginal: isOriginal)
         }
         func timelineItem(fromPost post: GenericMastodonPost, isPinned: Bool, isOriginal: Bool?) -> TimelineItem {
+            checkMyAvatar(in: post)
             let viewModel = CentralPostViewModelCache.shared.model(forPost: post, displayType: timeline.isHistoryDisplay ? .editHistory(isOriginal: isOriginal == true) : .standard)
             if let collectionModel = viewModel.collectionViewModel {
                 newCollectionModels[collectionModel.id] = collectionModel
@@ -1128,6 +1136,9 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
                 if groupedNotificationInfo.groupedNotificationType.wantsFullStatusLayout, let post = groupedNotificationInfo.post {
                     return timelineItem(fromPost: post, isPinned: false, isOriginal: nil)
                 } else {
+                    if let post = groupedNotificationInfo.post {
+                        checkMyAvatar(in: post)
+                    }
                     let collectionID = groupedNotificationInfo.groupedNotificationType.attachedCollection?.id
                     let existingCollection: CollectionViewModel? = {
                         guard let collectionID else { return nil }
@@ -1195,7 +1206,25 @@ final class TimelineFeedLoader: MastodonFeedLoader<TimelineItem, CacheableTimeli
         }
         try? await fetchReplyTos(newCache)
         
+        if let myAvatarInResults {
+            refreshMyAccountIfAvatarChanged(newAvatarUrl: myAvatarInResults)
+        }
+        
         return newCache
+    }
+    
+    
+    private static var avatarRefreshesRequested = [ String : URL ]() // accountGUID -> avatarUrl expected upon fetch
+    private func refreshMyAccountIfAvatarChanged(newAvatarUrl: URL) {
+        let accountGUID = authenticatedUser.globallyUniqueUserIdentifier
+        guard let cached = authenticatedUser.cachedAccount, cached.avatarURL != newAvatarUrl, Self.avatarRefreshesRequested[accountGUID] != newAvatarUrl else { return }
+        Self.avatarRefreshesRequested[accountGUID] = newAvatarUrl
+        Task {
+             if (try? await APIService.shared.accountInfo(authenticatedUser)) == nil {
+                Self.avatarRefreshesRequested[accountGUID] = nil // try again later
+            }
+           
+        }
     }
     
     override func filteredResults(fromCachedType cached: CacheableTimeline) -> [TimelineItem] {

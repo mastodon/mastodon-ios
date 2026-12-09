@@ -483,6 +483,7 @@ struct MastodonMainTabView: View {
     public private(set) var accountAvatarsCircularCropped = [ String : Image ]()
     
     private var accountAvatarImages = [ String : UIImage ]()
+    @ObservationIgnored private var accountAvatarUrls = [ String : URL ]() // so that changed avatars can be noticed and loaded
     @ObservationIgnored private var renderQueue = [String]()
     @ObservationIgnored private var currentRender: (String, Task<Void, Never>)?
     private var subscriptions = Set<AnyCancellable>()
@@ -513,14 +514,19 @@ struct MastodonMainTabView: View {
     private func loadAccountAvatars() {
         for authBox in AuthenticationServiceProvider.shared.mastodonAuthenticationBoxes {
             let accountGUID = authBox.globallyUniqueUserIdentifier
-            guard accountAvatarImages[accountGUID] == nil else { continue }
             guard let avatarURL = authBox.cachedAccount?.avatarImageURL() else {
                 continue
             }
+            guard accountAvatarUrls[accountGUID] != avatarURL else { continue }
+            accountAvatarUrls[accountGUID] = avatarURL
             SDWebImageManager.shared.loadImage(
                 with: avatarURL,
                 progress: nil) { [weak self] image, _, _, _, _, _ in
-                    guard let self, let image else { return }
+                    guard let self, self.accountAvatarUrls[accountGUID] == avatarURL else { return }
+                    guard let image else {
+                        self.accountAvatarUrls[accountGUID] = nil
+                        return
+                    }
                     self.accountAvatarImages[accountGUID] = image
                     self.enqueueRender(accountGUID)
                 }

@@ -16,6 +16,7 @@ extension APIService {
         let account = try await Mastodon.API.Account.verifyCredentials(session: session, domain: authenticationBox.domain, allowNonfunctional: false, authorization: authenticationBox.userAuthorization)
         
         PersistenceManager.shared.cacheAccount(account, forUserID: authenticationBox.authentication.userIdentifier())
+        NotificationCenter.default.post(name: .userFetched, object: nil)
         
         Task { await
             AuthenticationServiceProvider.shared.fetchPreferences(for: authenticationBox)

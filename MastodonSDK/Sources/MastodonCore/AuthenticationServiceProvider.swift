@@ -280,7 +280,6 @@ public extension AuthenticationServiceProvider {
 
     func fetchAccountsIfStale() async {
         let minTimeBetweenAutomaticAccountFetches = TimeInterval( 60 * 60 * 24) // one day
-        var someUpdated = false
         for authentication in authentications where !authentication.registrationIsPending {
             let itHasBeenAwhile: Bool
             if let lastFetch = UserDefaults.shared.lastSuccessfulAccountFetch(forRawAccessToken: authentication.userAccessToken) {
@@ -295,15 +294,10 @@ public extension AuthenticationServiceProvider {
             
             do {
                 let _ = try await APIService.shared.accountInfo(authBox)
-                someUpdated = true
                 UserDefaults.shared.setLastSuccessfulAccountFetch(forRawAccessToken: authentication.userAccessToken)
             } catch {
                 let _ = isHandledAsUnauthorizedAccountError(error, authBox: authBox)
             }
-        }
-       
-        if someUpdated {
-            NotificationCenter.default.post(name: .userFetched, object: nil)
         }
     }
     
