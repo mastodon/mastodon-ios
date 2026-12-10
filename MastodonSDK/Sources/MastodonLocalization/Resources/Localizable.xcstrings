@@ -154981,7 +154981,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Piaciuto a"
+            "value" : "Piace a"
           }
         },
         "ja" : {
@@ -168595,13 +168595,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Ad %(favouriteCount)lld persona è piaciuto:"
+                  "value" : "%(favouriteCount)lld persona ha messo Mi piace a:"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "A %(favouriteCount)lld persone è piaciuto:"
+                  "value" : "%(favouriteCount)lld persone hanno messo Mi piace a:"
                 }
               }
             }
@@ -171808,7 +171808,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A %(username)@ è piaciuto:"
+            "value" : "%(username)@ ha messo Mi piace a:"
           }
         },
         "ja" : {
@@ -179880,13 +179880,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "A te e ad %(othersCount)lld altro utente è piaciuto:"
+                  "value" : "Tu e %(othersCount)lld altro utente avete messo Mi piace a:"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "A te e ad altri %(othersCount)lld utenti è piaciuto:"
+                  "value" : "Tu e altri %(othersCount)lld utenti avete messo Mi piace a:"
                 }
               }
             }
