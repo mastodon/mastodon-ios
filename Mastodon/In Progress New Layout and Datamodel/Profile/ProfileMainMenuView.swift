@@ -2,6 +2,7 @@
 import SwiftUI
 import MastodonAsset
 import MastodonCore
+import MastodonSDK
 import MastodonLocalization
 import MastodonUI
 
@@ -15,6 +16,7 @@ struct ProfileMainMenuView: View {
             let fullWidth = min(maxFeedContentWidth, geo.size.width)
             ScrollView {
                 LazyVStack(alignment: .leading) {
+                    wrapstodonBanner
                     profileButtons
                     Divider()
                     contentButtons
@@ -27,6 +29,7 @@ struct ProfileMainMenuView: View {
                     Divider()
                     logOutActiveUserButton
                 }
+                .animation(.easeOut, value: wrapstodon)
                 .padding()
                 .frame(width: fullWidth, alignment: .center)
                 .frame(width: geo.size.width, alignment: .center)
@@ -34,6 +37,12 @@ struct ProfileMainMenuView: View {
             .padding(.leading, geo.safeAreaInsets.leading)
             .padding(.trailing, geo.safeAreaInsets.trailing)
             .ignoresSafeArea(.container, edges: .horizontal)
+        }
+        .task(id: authenticationObserver.currentActiveUser?.globallyUniqueUserIdentifier) {
+            await checkWrapstodon()
+        }
+        .task(id: wrapstodon) {
+            await pollForFinishedWrapstodon()
         }
     }
     
@@ -50,6 +59,11 @@ struct ProfileMainMenuView: View {
             navigator.presentSheet(.settings(), afterDeconflictionDelay: false)
         }
     }
+    
+    // MARK: Wrapstodon
+    @State private var wrapstodon: WrapstodonState?
+    @State private var wrapstodonRetryInterval = 2 // seconds
+    private var wrapstodonYear: Int { Calendar(identifier: .gregorian).component(.year, from: .now) }
     
     // MARK: Content buttons
     @ViewBuilder private var contentButtons: some View {
@@ -195,5 +209,130 @@ struct ProfileMainMenuView: View {
     
     @ViewBuilder private func timelineRow(_ timelineType: MastodonTimelineType, image: Image) -> some View {
         navigationRow(timelineType.navigationTitle ?? "", icon: .image(image), navigatingTo: .timeline(timelineType))
+    }
+}
+
+enum WrapstodonState: Equatable {
+    case eligible
+    case requested
+    case generating
+    case available(Mastodon.Entity.AnnualReport, URL)
+}
+
+// MARK: Wrapstodon
+extension ProfileMainMenuView {
+    @ViewBuilder private var wrapstodonBanner: some View {
+        if let state = wrapstodon {
+            VStack(spacing: standardPadding) {
+                Text(L10nLookup.Scene.Wrapstodon.hasArrived(year: String(wrapstodonYear)))
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                ZStack {
+                    switch state {
+                    case .eligible:
+                        wrapstodonButton(L10nLookup.Scene.Wrapstodon.buildWrapstodon) {
+                            wrapstodon = .requested
+                            Task { await generateWrapstodon() }
+                        }
+                    case .requested, .generating:
+                        wrapstodonButton(L10nLookup.Scene.Wrapstodon.building, isBuilding: true) {
+                            // nothing to do
+                        }
+                    case .available(let report, let shareUrl):
+                        wrapstodonButton(L10nLookup.Scene.Wrapstodon.viewWrapstodon) {
+                            navigator.push(.wrapstodon(report, shareUrl))
+                        }
+                    }
+                }
+            }
+            .padding(.vertical, doublePadding)
+            .frame(maxWidth: .infinity)
+            .background {
+                brandBackgroundColor
+                    .padding(.horizontal, -doublePadding)
+            }
+            .transition(.move(edge: .top))
+        }
+    }
+    
+    @ViewBuilder private func wrapstodonButton(_ title: String, isBuilding: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Label {
+                    Text(title)
+                } icon: {
+                    Image(systemName: "giftcard.fill")
+                        .imageScale(.large)
+                        .padding(.trailing, tinySpacing)
+                }
+                .labelStyle(.titleAndIcon)
+                
+                if isBuilding {
+                    ProgressView()
+                }
+            }
+        }
+        .buttonStyle(CapsuleButtonStyle(isBuilding ? .subtle : .prominent, isLarge: true))
+        .disabled(isBuilding)
+        .padding(.horizontal)
+        .padding(.vertical, tinySpacing)
+    }
+    
+    private func checkWrapstodon() async {
+        guard #available(iOS 26, *) /* result will be shown in WebView */,
+              Calendar(identifier: .gregorian).component(.month, from: .now) == 12,
+              let authBox = authenticationObserver.currentActiveUser,
+              authBox.authentication.instanceConfiguration?.isAvailable(.annualReports) == true
+                else {
+            wrapstodon = nil
+            return
+        }
+        
+        do {
+            let wrapstodonState = try await APIService.shared.annualReportState(year: wrapstodonYear, authenticationBox: authBox)
+            switch wrapstodonState {
+            case .eligible:
+                wrapstodon = .eligible
+            case .generating:
+                wrapstodon = .generating
+            case .available:
+                if let report = try await APIService.shared.annualReport(year: wrapstodonYear, authenticationBox: authBox), let shareUrlString = report.shareUrl, let shareUrl = URL(string: shareUrlString) {
+                    wrapstodon = .available(report, shareUrl)
+                } else {
+                    wrapstodon = nil
+                }
+            case .ineligible, ._other:
+                wrapstodon = nil
+            }
+        } catch {
+            wrapstodon = nil
+        }
+    }
+    
+    private func generateWrapstodon() async {
+        guard let authBox = authenticationObserver.currentActiveUser else {
+            wrapstodon = nil
+            return
+        }
+        do {
+            if let retryInterval = try await APIService.shared.generateAnnualReportAndFetchRetryInterval(year: wrapstodonYear, authenticationBox: authBox) {
+                wrapstodonRetryInterval = retryInterval
+            }
+        } catch {
+            navigator.didReceiveError(error)
+        }
+        await checkWrapstodon()
+    }
+    
+    private func pollForFinishedWrapstodon() async {
+        while wrapstodon == .generating {
+            do {
+                try await Task.sleep(for: .seconds(wrapstodonRetryInterval))
+            } catch {
+                return
+            }
+            await checkWrapstodon()
+        }
     }
 }

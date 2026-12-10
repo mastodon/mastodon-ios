@@ -1,0 +1,186 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Scene.Wrapstodon.Archetype.booster" : {
+      "comment" : "one of the possible Wrapstodon types, “you boosted other people’s posts with perfect aim”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Archer"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.Archetype.lurker" : {
+      "comment" : "one of the possible Wrapstodon types, “you enjoyed Mastodon in your own quiet way”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Stoic"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.Archetype.oracle" : {
+      "comment" : "one of the possible Wrapstodon types, “you created more new posts than replies”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Oracle"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.Archetype.pollster" : {
+      "comment" : "one of the possible Wrapstodon types, “you created more polls than any other type of post”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Wonderer"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.Archetype.replier" : {
+      "comment" : "one of the possible Wrapstodon types, “you often replied to other people’s posts”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Butterfly"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.building" : {
+      "comment" : "in progress message",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Building Wrapstodon…"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.buildWrapstodon" : {
+      "comment" : "button title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build my Wrapstodon"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.hasArrived" : {
+      "comment" : "header above the button to build or view your Wrapstodon for the current year",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrapstodon %1$(year)@ has arrived!"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.ShareMessage.booster" : {
+      "comment" : "Prefilled post text preceding a link to the Wrapstodon “you boosted other people’s posts with perfect aim”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I got the Archer archetype!"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.ShareMessage.lurker" : {
+      "comment" : "Prefilled post text preceding a link to the Wrapstodon “you enjoyed Mastodon in your own quiet way”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I got the Stoic archetype!"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.ShareMessage.oracle" : {
+      "comment" : "Prefilled post text preceding a link to the Wrapstodon “you created more new posts than replies”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I got the Oracle archetype!"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.ShareMessage.pollster" : {
+      "comment" : "Prefilled post text preceding a link to the Wrapstodon “you created more polls than other kinds of post”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I got the Wonderer archetype!"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.ShareMessage.replier" : {
+      "comment" : "Prefilled post text preceding a link to the Wrapstodon “you often replied to other people’s posts”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I got the Butterfly archetype!"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.viewWrapstodon" : {
+      "comment" : "button title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View my Wrapstodon"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.wrapstodonTitle" : {
+      "comment" : "title of the screen that shows your Wrapstodon (end of year report)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrapstodon"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

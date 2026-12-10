@@ -13,6 +13,7 @@ public enum ApiFeature {
     case featuredAccounts
     case collections
     case homeTimelineFilters
+    case annualReports
 }
 
 public struct MastodonAuthentication: Codable, Hashable, UserIdentifier {
@@ -75,7 +76,7 @@ public struct MastodonAuthentication: Codable, Hashable, UserIdentifier {
         @MainActor
         public func isAvailable(_ feature: ApiFeature) -> Bool {
             switch feature {
-            case .profileSettings:
+            case .profileSettings, .annualReports:
                 guard let apiVersion else { return false }
                 return apiVersion >= 8
             case .featuredAccounts:

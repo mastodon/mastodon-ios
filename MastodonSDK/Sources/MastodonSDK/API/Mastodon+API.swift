@@ -129,6 +129,7 @@ extension Mastodon.API {
     public enum DomainBlock { }
     public enum Lists { }
     public enum Preferences { }
+    public enum AnnualReports { }
 }
 
 extension Mastodon.API.V2 {

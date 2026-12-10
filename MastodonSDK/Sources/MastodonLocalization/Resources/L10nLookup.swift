@@ -1317,6 +1317,60 @@ public extension L10nLookup.Scene {
     }
 }
 
+public extension L10nLookup.Scene {
+    struct Wrapstodon {
+        public static let buildWrapstodon: String = {
+           tr("Localizable-Wrapstodon", "Scene.Wrapstodon.buildWrapstodon")
+        }()
+        public static let building: String = {
+            tr("Localizable-Wrapstodon", "Scene.Wrapstodon.building")
+        }()
+        public static let viewWrapstodon: String = {
+            tr("Localizable-Wrapstodon", "Scene.Wrapstodon.viewWrapstodon")
+        }()
+        public static let wrapstodonTitle: String = {
+            tr("Localizable-Wrapstodon", "Scene.Wrapstodon.wrapstodonTitle")
+        }()
+        public static func hasArrived(year: String) -> String {
+            tr("Localizable-Wrapstodon", "Scene.Wrapstodon.hasArrived", year)
+        }
+        public struct ShareMessage {
+            public static let lurker: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.ShareMessage.lurker")
+            }()
+            public static let booster: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.ShareMessage.booster")
+            }()
+            public static let pollster: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.ShareMessage.pollster")
+            }()
+            public static let replier: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.ShareMessage.replier")
+            }()
+            public static let oracle: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.ShareMessage.oracle")
+            }()
+        }
+        public struct Archetype {
+            public static let lurker: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.lurker")
+            }()
+            public static let booster: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.booster")
+            }()
+            public static let pollster: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.pollster")
+            }()
+            public static let replier: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.replier")
+            }()
+            public static let oracle: String = {
+                tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.oracle")
+            }()
+        }
+    }
+}
+
 public extension L10nLookup.Scene.Notification {
     static func viewNotifications(count: Int) -> String {
         let result = tr("Localizable-Notifications", "Scene.NotificationRequests.viewCountNotfications", count)

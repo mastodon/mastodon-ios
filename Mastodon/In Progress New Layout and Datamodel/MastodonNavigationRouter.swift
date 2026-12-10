@@ -19,6 +19,7 @@ enum MastodonNavigationDestination: Identifiable {
     case editProfileNavigation(destination: ProfileEditDestinationType)
     case collectionEditor(CreateCollectionViewModel, step: CreateCollectionStep)
     case collectionLanguagePicker(CreateCollectionViewModel)
+    case wrapstodon(Mastodon.Entity.AnnualReport, URL)
     case legacy(scene: SceneCoordinator.Scene, transition: SceneCoordinator.Transition)
     
     var id: String { description }
@@ -123,6 +124,11 @@ enum MastodonNavigationDestination: Identifiable {
             }
             .navigationTitle(L10nLookup.Scene.CreateCollection.CollectionDetails.languagePlaceholder)
             .toolbarTitleDisplayMode(.inline)
+            
+        case .wrapstodon(let report, let url):
+            if #available(iOS 26, *) {
+                WrapstodonView(report: report, shareUrl: url)
+            }
             
         case .settings:
             let _ = assertionFailure("SettingsNavigationView handles these")
@@ -548,6 +554,8 @@ extension MastodonNavigationDestination: Hashable {
             return "newCollection-\(step)-\(ObjectIdentifier(model))"
         case .collectionLanguagePicker(let model):
             return "newCollection-languagePicker-\(ObjectIdentifier(model))"
+        case .wrapstodon(_, let url):
+            return "wrapstodon-\(url.absoluteString)"
         case .settings(let type):
             return "settings-\(type)"
         case .donations(let type):
