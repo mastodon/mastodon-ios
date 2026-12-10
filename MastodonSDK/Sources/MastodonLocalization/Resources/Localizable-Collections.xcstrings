@@ -10311,8 +10311,8 @@
         },
         "et" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Must follow first"
+            "state" : "translated",
+            "value" : "Kõigepealt peab jälgima"
           }
         },
         "eu" : {
@@ -10335,8 +10335,8 @@
         },
         "ga" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Must follow first"
+            "state" : "translated",
+            "value" : "Caithfear an chéad cheann a leanúint"
           }
         },
         "gd" : {
@@ -10383,8 +10383,8 @@
         },
         "is" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Must follow first"
+            "state" : "translated",
+            "value" : "Verður fyrst að fylgja"
           }
         },
         "it" : {
@@ -10503,8 +10503,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Must follow first"
+            "state" : "translated",
+            "value" : "Önce takip etmelisiniz"
           }
         },
         "uk" : {
@@ -10515,8 +10515,8 @@
         },
         "vi" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Must follow first"
+            "state" : "translated",
+            "value" : "Cần theo dõi trước"
           }
         },
         "zh-Hans" : {
@@ -10623,8 +10623,8 @@
         },
         "et" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "These accounts review all follow requests. Followers can add them to collections."
+            "state" : "translated",
+            "value" : "Need kontod vaatavad kõik jälgimispalved läbi. Jälgijad saavad neid kogumikesse lisada."
           }
         },
         "eu" : {
@@ -10647,8 +10647,8 @@
         },
         "ga" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "These accounts review all follow requests. Followers can add them to collections."
+            "state" : "translated",
+            "value" : "Déanann na cuntais seo athbhreithniú ar gach iarratas leantach. Is féidir le leantóirí iad a chur le bailiúcháin."
           }
         },
         "gd" : {
@@ -10695,8 +10695,8 @@
         },
         "is" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "These accounts review all follow requests. Followers can add them to collections."
+            "state" : "translated",
+            "value" : "Þessir aðgangar yfirfara allar beiðnir um að fylgja þeim. Fylgjendur geta bætt þeim í söfn."
           }
         },
         "it" : {
@@ -10815,8 +10815,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "These accounts review all follow requests. Followers can add them to collections."
+            "state" : "translated",
+            "value" : "Bu hesaplar tüm takip isteklerini inceliyor. Takipçiler koleksiyonlarına ekleyebilirler."
           }
         },
         "uk" : {
@@ -10827,8 +10827,8 @@
         },
         "vi" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "These accounts review all follow requests. Followers can add them to collections."
+            "state" : "translated",
+            "value" : "Những tài khoản này phê duyệt yêu cầu theo dõi. Người theo dõi mới có thể thêm họ vào gói khởi đầu."
           }
         },
         "zh-Hans" : {
