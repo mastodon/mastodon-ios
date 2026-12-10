@@ -27,6 +27,7 @@ final class ComposeViewModel {
     let composeContext: Context
     let destination: ComposeContentViewModel.Destination
     let initialContent: String
+    let initialAttachments: [(input: AttachmentViewModel.Input, altText: String?)]
 
     // output
     let postPublishCompletion: ((PublishCompletionStatus)->())?
@@ -39,11 +40,13 @@ final class ComposeViewModel {
         composeContext: ComposeViewModel.Context,
         destination: ComposeContentViewModel.Destination,
         initialContent: String = "",
+        initialAttachments: [(input: AttachmentViewModel.Input, altText: String?)] = [],
         completion: ((PublishCompletionStatus)->())? = nil
     ) {
         self.authenticationBox = authenticationBox
         self.destination = destination
         self.initialContent = initialContent
+        self.initialAttachments = initialAttachments
         self.composeContext = composeContext
         // end init
         

@@ -4,6 +4,8 @@ import SwiftUI
 import WebKit
 import MastodonLocalization
 import MastodonSDK
+import MastodonAsset
+import MastodonUI
 
 @available(iOS 26, *)
 struct WrapstodonView: View {
@@ -54,8 +56,36 @@ struct WrapstodonView: View {
         }
         lines.append(shareUrl.absoluteString)
         lines.append("#Wrapstodon\(report.year)")
-       
-        let composeViewModel = ComposeViewModel(authenticationBox: authBox, composeContext: .composeStatus(quoting: nil), destination: .topLevel, initialContent: lines.joined(separator: "\n\n"))
+    
+        var attachments = [(input: AttachmentViewModel.Input, altText: String?)]()
+        if let archetype = report.data?.archetype, let image = archetype.illustration {
+            attachments.append((input: .image(image), altText: archetype.illustrationDescription))
+        }
+        let composeViewModel = ComposeViewModel(authenticationBox: authBox, composeContext: .composeStatus(quoting: nil), destination: .topLevel, initialContent: lines.joined(separator: "\n\n"), initialAttachments: attachments)
         navigator.presentSheet(.modalCompose(composeViewModel, nil), afterDeconflictionDelay: true)
+    }
+}
+
+private extension Mastodon.Entity.AnnualReport.Archetype {
+    var illustration: UIImage? {
+        switch self {
+        case .lurker: Asset.Scene.Wrapstodon.lurker.image
+        case .booster: Asset.Scene.Wrapstodon.booster.image
+        case .pollster: Asset.Scene.Wrapstodon.pollster.image
+        case .replier: Asset.Scene.Wrapstodon.replier.image
+        case .oracle: Asset.Scene.Wrapstodon.oracle.image
+        case ._other: nil
+        }
+    }
+    
+    var illustrationDescription: String? {
+        switch self {
+        case .lurker: L10nLookup.Scene.Wrapstodon.Archetype.IllustrationDescription.lurker
+        case .booster: L10nLookup.Scene.Wrapstodon.Archetype.IllustrationDescription.booster
+        case .pollster: L10nLookup.Scene.Wrapstodon.Archetype.IllustrationDescription.pollster
+        case .replier: L10nLookup.Scene.Wrapstodon.Archetype.IllustrationDescription.replier
+        case .oracle: L10nLookup.Scene.Wrapstodon.Archetype.IllustrationDescription.oracle
+        case ._other: nil
+        }
     }
 }

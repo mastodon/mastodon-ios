@@ -1367,6 +1367,24 @@ public extension L10nLookup.Scene {
             public static let oracle: String = {
                 tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.oracle")
             }()
+            
+            public struct IllustrationDescription {
+                public static let lurker: String = {
+                    tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.lurkerImageDescription")
+                }()
+                public static let pollster: String = {
+                    tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.pollsterImageDescription")
+                }()
+                public static let replier: String = {
+                    tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.replierImageDescription")
+                }()
+                public static let oracle: String = {
+                    tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.oracleImageDescription")
+                }()
+                public static let booster: String = {
+                    tr("Localizable-Wrapstodon", "Scene.Wrapstodon.Archetype.boosterImageDescription")
+                }()
+            }
         }
     }
 }

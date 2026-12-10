@@ -13,6 +13,18 @@
         }
       }
     },
+    "Scene.Wrapstodon.Archetype.boosterImageDescription" : {
+      "comment" : "ALT text for The Archer image",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mastodon dressed as Robin Hood gestures at a sky glowing with boost icons"
+          }
+        }
+      }
+    },
     "Scene.Wrapstodon.Archetype.lurker" : {
       "comment" : "one of the possible Wrapstodon types, “you enjoyed Mastodon in your own quiet way”",
       "extractionState" : "manual",
@@ -21,6 +33,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Stoic"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.Archetype.lurkerImageDescription" : {
+      "comment" : "ALT text for The Stoic image",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mastodon wearing a hoodie with a thought bubble containing only an ellipsis"
           }
         }
       }
@@ -37,6 +61,18 @@
         }
       }
     },
+    "Scene.Wrapstodon.Archetype.oracleImageDescription" : {
+      "comment" : "ALT text for The Oracle image",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A peaceful mastodon with a colorful eye atop its head raises one hand"
+          }
+        }
+      }
+    },
     "Scene.Wrapstodon.Archetype.pollster" : {
       "comment" : "one of the possible Wrapstodon types, “you created more polls than any other type of post”",
       "extractionState" : "manual",
@@ -49,6 +85,18 @@
         }
       }
     },
+    "Scene.Wrapstodon.Archetype.pollsterImageDescription" : {
+      "comment" : "ALT text for The Wonderer image",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mastodon wearing a cap and glasses gleefully peruses a host of survey results"
+          }
+        }
+      }
+    },
     "Scene.Wrapstodon.Archetype.replier" : {
       "comment" : "one of the possible Wrapstodon types, “you often replied to other people’s posts”",
       "extractionState" : "manual",
@@ -57,6 +105,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Butterfly"
+          }
+        }
+      }
+    },
+    "Scene.Wrapstodon.Archetype.replierImageDescription" : {
+      "comment" : "ALT text for The Butterfly image",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mastodon wearing butterfly wings and antennae chats happily while hovering"
           }
         }
       }

@@ -118,6 +118,16 @@ final class ComposeViewController: UIViewController {
         case .editStatus, .composeStatus:
             break
         }
+
+        composeContentViewModel.attachmentViewModels += viewModel.initialAttachments.map { attachment in
+            AttachmentViewModel(
+                authenticationBox: viewModel.authenticationBox,
+                input: attachment.input,
+                sizeLimit: composeContentViewModel.sizeLimit,
+                delegate: composeContentViewModel,
+                caption: attachment.altText
+            )
+        }
         
         return composeContentViewModel
     }()
