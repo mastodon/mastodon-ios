@@ -388,7 +388,9 @@ struct MastodonPostContentStackView: View {
                     mediaAttachment: MediaAttachment(array, altTextTranslations: viewModel.altTextTranslations),
                     containerOverlayBinding:
                         actionHandler?.containerOverlayBinding,
-                    linkTapPolicy: linkTapPolicy)
+                    linkTapPolicy: linkTapPolicy,
+                    contentWidth: contentWidth
+                )
                 .frame(width: contentWidth)
             case .pollOptions(let pollEdit):
                 let options = pollEdit.options.enumerated().map { (index, option) in

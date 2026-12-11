@@ -237,7 +237,9 @@ struct EmbeddedPostContentDisplayedView: View {
                                 mediaAttachment: MediaAttachment(array,
                                                                  altTextTranslations: viewModel.altTextTranslations),
                                 containerOverlayBinding: actionHandler?.containerOverlayBinding,
-                                linkTapPolicy: linkTapPolicy)
+                                linkTapPolicy: linkTapPolicy,
+                                contentWidth: contentWidth
+                            )
                             .frame(width: contentWidth)
                         case .pollOptions:
                             EmptyView()

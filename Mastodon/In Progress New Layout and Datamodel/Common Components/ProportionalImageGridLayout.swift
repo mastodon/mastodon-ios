@@ -4,27 +4,29 @@ import Foundation
 import SwiftUI
 
 struct ProportionalImageGridLayout: Layout {
-    let maxHeight: CGFloat? // if set, images will all be set in a single row, no taller than this
+    let restrictedHeight: CGFloat? // if set, images will all be set in a single row, no taller than this (but also no taller than maxMediaHeight)
     let aspects: [CGFloat]
     let spacing: CGFloat
     
     func doUseTwoRows(forSubviewCount subviewCount: Int) -> Bool {
-        maxHeight == nil && subviewCount > 2
+        restrictedHeight == nil && subviewCount > 2
     }
     
-    init(spacing: CGFloat, aspectRatios: [CGFloat], maxHeight: CGFloat?) {
+    init(spacing: CGFloat, aspectRatios: [CGFloat], restrictedHeight: CGFloat?) {
         self.spacing = spacing
         self.aspects = aspectRatios.map { max($0, 0.01) } // Avoid zero or divide-by-zero
-        self.maxHeight = maxHeight
+        self.restrictedHeight = restrictedHeight
     }
     
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let width = proposal.width else { return .zero }
         
         if subviews.count == 1 {
-            // Height = width / aspect
+            // Height = width / aspect, up to maxMediaHeight
             guard let aspect = aspects.first else { return .zero }
-            return CGSize(width: width, height: min(width / aspect, maxHeight ?? .infinity))
+            let reasonablyFittedHeight = min(width / aspect, restrictedHeight ?? .infinity, maxMediaHeight)
+            let reasonablyFittedWidth = restrictedHeight == nil  && aspect >= minAspectToFit ? min(width, reasonablyFittedHeight * aspect) : width
+            return CGSize(width: reasonablyFittedWidth, height: reasonablyFittedHeight)
         }
         
         if doUseTwoRows(forSubviewCount: subviews.count) {
@@ -38,12 +40,12 @@ struct ProportionalImageGridLayout: Layout {
             let h1 = rowHeight(for: Array(row1Aspects), containerWidth: width)
             let h2 = rowHeight(for: Array(row2Aspects), containerWidth: width)
             
-            let fullHeight = h1 + h2
+            let fullHeight = min(h1 + h2, maxMediaHeight)
             return CGSize(width: width, height: fullHeight)
         } else {
             // One row
             let height = rowHeight(for: aspects, containerWidth: width)
-            return CGSize(width: width, height: min(height, maxHeight ?? .infinity))
+            return CGSize(width: width, height: min(height, restrictedHeight ?? .infinity, maxMediaHeight))
         }
     }
     
@@ -59,8 +61,13 @@ struct ProportionalImageGridLayout: Layout {
             let row1Aspects = aspects.prefix(row1Count)
             let row2Aspects = aspects.suffix(row2Count)
             
-            let h1 = rowHeight(for: Array(row1Aspects), containerWidth: bounds.width)
-            let h2 = rowHeight(for: Array(row2Aspects), containerWidth: bounds.width)
+            var h1 = rowHeight(for: Array(row1Aspects), containerWidth: bounds.width)
+            var h2 = rowHeight(for: Array(row2Aspects), containerWidth: bounds.width)
+            if h1 + h2 > maxMediaHeight {
+                let scale = maxMediaHeight / (h1 + h2)
+                h1 *= scale
+                h2 *= scale
+            }
             
             let halfSpacing = spacing / 2.0
             

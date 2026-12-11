@@ -12,6 +12,8 @@ import SDWebImageSwiftUI
 
 let buttonBackgroundColor = Color.dimmingBackground
 let maxHeightForHiddenMedia: CGFloat = 100
+let maxMediaHeight: CGFloat = 460
+let minAspectToFit: CGFloat = 0.4 // to allow single images to show in full within reason, by shrinking their widths (images taller than this will still get cropped)
 
 class GenericMastodonAttachment: Identifiable {
     let id: Mastodon.Entity.Attachment.ID
@@ -131,6 +133,13 @@ struct ImageAttachmentDetails {
             focusPercentOffCenterY = nil
         }
     }
+    
+    var focusPoint: UnitPoint {
+        guard let x = focusPercentOffCenterX, let y = focusPercentOffCenterY else { return .center }
+        let clampedX = min(max(x, -1), 1)
+        let clampedY = min(max(y, -1), 1)
+        return UnitPoint(x: (clampedX + 1) / 2.0, y: (1 - clampedY) / 2.0)
+    }
 }
 
 enum MediaAttachment {
@@ -189,6 +198,8 @@ struct MediaAttachmentView: View {
     let mediaAttachment: MediaAttachment
     let containerOverlayBinding: Binding<MastodonFadeInOverlay?>?
     let linkTapPolicy: LinkTapPolicy
+    let contentWidth: CGFloat
+    
     @Environment(ContentConcealViewModel.self) private var contentConcealViewModel
     @StateObject var playerObserver = PlayerObserver()
     
@@ -204,6 +215,8 @@ struct MediaAttachmentView: View {
         case .audio:
             AudioPlayerView(media: mediaAttachment)
         case .gifv, .video:
+            let videoAspect = (mediaAttachment.attachmentInfo?.imageDetails?.originalSize ?? .zero).aspectRatio
+            let videoHeight = min(contentWidth / videoAspect, maxMediaHeight)
             ConcealableMediaAttachmentView() {
                 ZStack {
                     VideoPlayerView(playerObserver: playerObserver, media: self.mediaAttachment, originalSize: self.mediaAttachment.attachmentInfo?.imageDetails?.originalSize ?? .zero, containerOverlayBinding: containerOverlayBinding)
@@ -211,6 +224,7 @@ struct MediaAttachmentView: View {
                         playerObserver.playButton(playerObserver.playingState)
                     }
                 }
+                .frame(width: videoHeight * videoAspect, height: videoHeight)
             }
         case .openInBrowser(let url):
             Button {
@@ -313,11 +327,10 @@ struct ImageGridView: View {
     var body: some View {
         // The images
         let useRestrictedHeight = viewModel.useRestrictedHeight(inConcealMode: contentConcealViewModel.currentMode)
-        ProportionalImageGridLayout(spacing: 1, aspectRatios: viewModel.imageAttachments.map { $0.imageDetails.originalSize?.aspectRatio ?? 1 }, maxHeight: useRestrictedHeight ? maxHeightForHiddenMedia : nil) {
+        ProportionalImageGridLayout(spacing: 1, aspectRatios: viewModel.imageAttachments.map { $0.imageDetails.originalSize?.aspectRatio ?? 1 }, restrictedHeight: useRestrictedHeight ? maxHeightForHiddenMedia : nil) {
             ForEach(viewModel.imageAttachments) { img in
                 ZStack(alignment: .bottomLeading) { // places the ALT text button
                     BlurhashImageView(url: img.basicData.fullsizeUrl, imageDetails: img.imageDetails, shareTitle: img.basicData.shareTitle, blurhash: viewModel.blurhashes[img.id], onSuccess: nil)
-                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                         .clipped()
                         .contentShape(Rectangle())
                         .accessibilityLabel(viewModel.altTextTranslations?[img.id] ?? img.basicData.altText ?? "")
@@ -376,46 +389,68 @@ struct BlurhashImageView: View {
     @State private var sharableImage: Image?
     
     var body: some View {
-        ZStack {
-            if let blurhash {
-                Image(uiImage: blurhash)
-                    .resizable()
-                    .aspectRatio(imageDetails.originalSize?.aspectRatio, contentMode: .fill)
-            }
-            
-            if let url {
-                WebImage(url: url) { phase in
-                    switch phase {
-                    case .empty:
-                        EmptyView() // show blurhash behind
-                    case .success(let image):
-                        if contentConcealViewModel.currentMode.isShowingMedia {
-                            image
-                                .resizable()
-                                .scaledToFill()
+        GeometryReader { geo in
+            let focus = imageDetails.focusPoint
+            let imageAspect = imageDetails.originalSize?.aspectRatio ?? 1
+            let clippedAxis: Axis = geo.size.width > geo.size.height * imageAspect ? .vertical : .horizontal
+            let fillSize = {
+                switch clippedAxis {
+                case .horizontal:
+                    CGSize(width: geo.size.height * imageAspect, height: geo.size.height)
+                case .vertical:
+                    CGSize(width: geo.size.width, height: geo.size.width / imageAspect)
+                }
+            }()
+            ZStack {
+                if let blurhash {
+                    Image(uiImage: blurhash)
+                        .resizable()
+                        .aspectRatio(imageDetails.originalSize?.aspectRatio, contentMode: .fill)
+                }
+                
+                if let url {
+                    WebImage(url: url) { phase in
+                        switch phase {
+                        case .empty:
+                            EmptyView() // show blurhash behind
+                        case .success(let image):
+                            if contentConcealViewModel.currentMode.isShowingMedia {
+                                image
+                                    .resizable()
+                                    .scaledToFill()
+                            }
+                        case .failure:
+                            Image(systemName: "photo.badge.exclamationmark")
+                                .tint(.secondary)
+                                .opacity(0.5)
+                        @unknown default:
+                            EmptyView()
                         }
-                    case .failure:
-                        Image(systemName: "photo.badge.exclamationmark")
-                            .tint(.secondary)
-                            .opacity(0.5)
-                    @unknown default:
-                        EmptyView()
                     }
-                }
-                .onSuccess() { image,_,_ in
-                    DispatchQueue.main.async {
-                        let swiftImage = Image(uiImage: image)
-                        self.sharableImage = swiftImage
-                        self.onSuccess?(swiftImage)
+                    .onSuccess() { image,_,_ in
+                        DispatchQueue.main.async {
+                            let swiftImage = Image(uiImage: image)
+                            self.sharableImage = swiftImage
+                            self.onSuccess?(swiftImage)
+                        }
                     }
                 }
             }
-        }
-        .contextMenu {
-            if let sharableImage {
-                ShareLink(item: sharableImage, preview: SharePreview(shareTitle ?? L10nLookup.CommonControls.genericImageDescription, image: sharableImage))
+            .contextMenu {
+                if let sharableImage {
+                    ShareLink(item: sharableImage, preview: SharePreview(shareTitle ?? L10nLookup.CommonControls.genericImageDescription, image: sharableImage))
+                }
             }
+            .frame(width: fillSize.width, height: fillSize.height)
+            .offset(x: focalPointCenteringOffset(frameLength: geo.size.width, imageLength: fillSize.width, focus: focus.x), y: focalPointCenteringOffset(frameLength: geo.size.height, imageLength: fillSize.height, focus: focus.y))
         }
+    }
+    
+    private func focalPointCenteringOffset(frameLength: CGFloat, imageLength: CGFloat, focus: CGFloat) -> CGFloat {
+        let minOffset = frameLength - imageLength // prevent a gap between image edge and frame on bottom or right edge
+        let idealOffset = frameLength / 2.0 - imageLength * focus
+        let maxOffset: CGFloat = 0 // prevent a gap between image edge and frame on top or left edge
+        return min(maxOffset, max(minOffset, idealOffset))
     }
 }
 
