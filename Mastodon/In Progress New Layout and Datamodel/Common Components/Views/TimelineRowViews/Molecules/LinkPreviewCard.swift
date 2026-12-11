@@ -11,6 +11,8 @@ import SDWebImageSwiftUI
 struct LinkPreviewCard: View {
     
     private let compactPreviewHeight: CGFloat = 96
+    private let minLargePreviewAspectRatio: CGFloat = 3.0/4.0 // limit to no more than 1/3 taller than it is wide
+    private let maxLargePreviewAspectRatio: CGFloat = 3.0 // limit to no more than 3x wider than it is tall
     
     enum Layout: Equatable {
         case noPreviewVisual
@@ -35,6 +37,8 @@ struct LinkPreviewCard: View {
                 VStack(alignment: .leading, spacing: 0) {
                     previewVisual
                         .frame(width: previewFrame.width, height: previewFrame.height)
+                        .clipped()
+                        .contentShape(Rectangle())
                     Divider()
                     textContentStack
                 }
@@ -42,6 +46,8 @@ struct LinkPreviewCard: View {
                 HStack(spacing: 0) {
                     previewVisual
                         .frame(width: previewFrame.width, height: previewFrame.height)
+                        .clipped()
+                        .contentShape(Rectangle())
                     Divider()
                     textContentStack
                         .frame(width: max(0, fittingWidth - previewFrame.width))
@@ -85,7 +91,8 @@ struct LinkPreviewCard: View {
             return CGSize(width: width, height: height)
         case .large(let aspectRatio):
             guard aspectRatio > 0 else { return .zero }
-            return CGSize(width: fittingWidth, height: fittingWidth / aspectRatio)
+            let clampedAspect = min(max(aspectRatio, minLargePreviewAspectRatio), maxLargePreviewAspectRatio)
+            return CGSize(width: fittingWidth, height: fittingWidth / clampedAspect)
         }
     }
     
@@ -118,7 +125,7 @@ struct LinkPreviewCard: View {
                             }
                             image
                                 .resizable()
-                                .scaledToFit()
+                                .scaledToFill()
                                 .accessibilityHidden(true)
                             
                             if let html = cardEntity.html, !html.isEmpty {
