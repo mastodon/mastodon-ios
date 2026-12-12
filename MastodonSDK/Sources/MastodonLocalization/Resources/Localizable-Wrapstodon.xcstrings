@@ -109,8 +109,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "The Archer"
+            "state" : "translated",
+            "value" : "Archer, archère"
           }
         },
         "ga" : {
@@ -421,14 +421,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon dressed as Robin Hood gestures at a sky glowing with boost icons"
+            "state" : "translated",
+            "value" : "Un mastodonte vêtu tel Robin des Bois pointe une patte et sa trompe vers un ciel scintillant d'icônes de partage"
           }
         },
         "ga" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon dressed as Robin Hood gestures at a sky glowing with boost icons"
+            "state" : "translated",
+            "value" : "Tá mastodon, atá gléasta mar Robin Hood, ag déanamh comhartha i dtreo spéire atá ag lonradh le deilbhíní treisithe"
           }
         },
         "gd" : {
@@ -733,8 +733,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "The Stoic"
+            "state" : "translated",
+            "value" : "Stoïque"
           }
         },
         "ga" : {
@@ -1045,14 +1045,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon wearing a hoodie with a thought bubble containing only an ellipsis"
+            "state" : "translated",
+            "value" : "Un mastodonte portant un haut à capuche avec un phylactère de pensée contenant uniquement des points de suspension"
           }
         },
         "ga" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon wearing a hoodie with a thought bubble containing only an ellipsis"
+            "state" : "translated",
+            "value" : "Mastodon ag caitheamh húdaí, le boilgeog smaointe ina bhfuil trí phonc amháin"
           }
         },
         "gd" : {
@@ -1357,8 +1357,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "The Oracle"
+            "state" : "translated",
+            "value" : "Oracle"
           }
         },
         "ga" : {
@@ -1669,14 +1669,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A peaceful mastodon with a colorful eye atop its head raises one hand"
+            "state" : "translated",
+            "value" : "Un mastodonte paisible avec un œil coloré sur le haut de la tête lève une patte"
           }
         },
         "ga" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A peaceful mastodon with a colorful eye atop its head raises one hand"
+            "state" : "translated",
+            "value" : "Ardaíonn mastodon síochánta, a bhfuil súil ildaite ar bharr a chinn, lámh amháin"
           }
         },
         "gd" : {
@@ -1981,8 +1981,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "The Wonderer"
+            "state" : "translated",
+            "value" : "Curieux, curieuse"
           }
         },
         "ga" : {
@@ -2293,14 +2293,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon wearing a cap and glasses gleefully peruses a host of survey results"
+            "state" : "translated",
+            "value" : "Un mastodonte portant une casquette et des lunettes examine des résultats de sondage"
           }
         },
         "ga" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon wearing a cap and glasses gleefully peruses a host of survey results"
+            "state" : "translated",
+            "value" : "Tá mastodon, a bhfuil caipín agus spéaclaí air, ag scrúdú raon torthaí suirbhé le lúcháir"
           }
         },
         "gd" : {
@@ -2605,8 +2605,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "The Butterfly"
+            "state" : "translated",
+            "value" : "Papillon"
           }
         },
         "ga" : {
@@ -2917,14 +2917,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon wearing butterfly wings and antennae chats happily while hovering"
+            "state" : "translated",
+            "value" : "Un mastodonte avec des ailes et des antennes de papillons bavarde joyeusement depuis les airs"
           }
         },
         "ga" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "A mastodon wearing butterfly wings and antennae chats happily while hovering"
+            "state" : "translated",
+            "value" : "Tá mastodon, a bhfuil sciatháin féileacáin agus antennas air, ag comhrá go sona agus é ar foluain"
           }
         },
         "gd" : {
@@ -3229,8 +3229,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Building Wrapstodon…"
+            "state" : "translated",
+            "value" : "Génération du Wrapstodon…"
           }
         },
         "ga" : {
@@ -3541,8 +3541,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Build my Wrapstodon"
+            "state" : "translated",
+            "value" : "Générer mon Wrapstodon"
           }
         },
         "ga" : {
@@ -3853,8 +3853,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Wrapstodon %1$(year)@ has arrived!"
+            "state" : "translated",
+            "value" : "Le Wrapstodon %1$(year)@ est arrivé!"
           }
         },
         "ga" : {
@@ -4165,8 +4165,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "I got the Archer archetype!"
+            "state" : "translated",
+            "value" : "J'ai obtenu l'archétype Archer !"
           }
         },
         "ga" : {
@@ -4477,8 +4477,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "I got the Stoic archetype!"
+            "state" : "translated",
+            "value" : "J'ai obtenu l'archétype Stoïque !"
           }
         },
         "ga" : {
@@ -4789,8 +4789,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "I got the Oracle archetype!"
+            "state" : "translated",
+            "value" : "J'ai obtenu l'archétype Oracle !"
           }
         },
         "ga" : {
@@ -5101,8 +5101,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "I got the Wonderer archetype!"
+            "state" : "translated",
+            "value" : "J'ai obtenu l'archétype Curieux !"
           }
         },
         "ga" : {
@@ -5413,8 +5413,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "I got the Butterfly archetype!"
+            "state" : "translated",
+            "value" : "J'ai obtenu l'archétype Papillon !"
           }
         },
         "ga" : {
@@ -5725,8 +5725,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "View my Wrapstodon"
+            "state" : "translated",
+            "value" : "Voir mon Wrapstodon"
           }
         },
         "ga" : {
@@ -6037,7 +6037,7 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Wrapstodon"
           }
         },
