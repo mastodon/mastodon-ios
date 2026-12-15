@@ -4,6 +4,7 @@ import SwiftUI
 import MastodonAsset
 import MastodonCore
 import MastodonLocalization
+import MastodonUI
 
 struct CollectionEditDetailsView: View {
     @Environment(MastodonNavigationRouter.self) private var navigator

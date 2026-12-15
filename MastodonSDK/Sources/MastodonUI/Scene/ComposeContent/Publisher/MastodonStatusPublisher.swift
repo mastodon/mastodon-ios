@@ -125,15 +125,17 @@ extension MastodonStatusPublisher: StatusPublisher {
                     attachmentIDs.append(attachment.id)
 
                     let caption = attachmentViewModel.caption.trimmingCharacters(in: .whitespacesAndNewlines)
-                    if caption != (attachment.description ?? "") { // only update if caption has changed
+                    let captionChanged = caption != (attachment.description ?? "")
+                    let focus = attachmentViewModel.focus.map { String(format: "%.2f,%.2f", $0.x, $0.y) }
+                    if captionChanged || focus != nil {
                         _ = try await api.updateMedia(
                             domain: authenticationBox.domain,
                             attachmentID: attachment.id,
                             query: .init(
                                 file: nil,
                                 thumbnail: nil,
-                                description: caption,
-                                focus: nil
+                                description: captionChanged ? caption : nil,
+                                focus: focus
                             ),
                             mastodonAuthenticationBox: authenticationBox
                         ).singleOutput()

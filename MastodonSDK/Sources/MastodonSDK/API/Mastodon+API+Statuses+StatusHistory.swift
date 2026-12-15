@@ -112,11 +112,12 @@ extension Mastodon.API.Statuses {
     public struct MediaAttributes: Codable {
         let id: String
         let description: String?
-        //TODO: Add focus at some point
+        let focus: String? // "x,y", -1...1
 
-        public init(id: String, description: String?) {
+        public init(id: String, description: String?, focus: String?) {
             self.id = id
             self.description = description
+            self.focus = focus
         }
         
         /// The default implementation would not send a nil description, which would not clear an existing value on the server
@@ -124,6 +125,7 @@ extension Mastodon.API.Statuses {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(id, forKey: .id)
             try container.encode(description, forKey: .description)
+            try container.encodeIfPresent(focus, forKey: .focus)
         }
     }
 

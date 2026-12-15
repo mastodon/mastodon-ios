@@ -9,10 +9,12 @@ import UIKit
 import SwiftUI
 import MastodonAsset
 import MastodonLocalization
+import MastodonSDK
 
 public struct AttachmentView: View {
     
     @ObservedObject var viewModel: AttachmentViewModel
+    @State private var isEditingCaption = false
         
     var blurEffect: UIBlurEffect {
         UIBlurEffect(style: .systemUltraThinMaterialDark)
@@ -25,54 +27,12 @@ public struct AttachmentView: View {
                     let image = viewModel.thumbnail ?? .placeholder(color: .secondarySystemFill)
                     Image(uiImage: image)
                         .resizable()
-                        .aspectRatio(contentMode: .fill)
+                        .cropToFill(aspectRatio: image.size.width / image.size.height, focusing: viewModel.focus)
                         .allowsHitTesting(false)
                 }
             )
             .overlay(
                 ZStack {
-                    Color.clear
-                        .overlay(
-                            VStack(alignment: .leading) {
-                                let placeholder: String = {
-                                    switch viewModel.output {
-                                    case .image: return L10n.Scene.Compose.Attachment.descriptionPhoto
-                                    case .video: return L10n.Scene.Compose.Attachment.descriptionVideo
-                                    case nil:    return ""
-                                    }
-                                }()
-                                Spacer()
-                                ZStack(alignment: .bottom) {
-                                    Rectangle()
-                                        .fill(
-                                            LinearGradient(
-                                                colors: [.black.opacity(0.0), .black.opacity(1.0)],
-                                                startPoint: .top,
-                                                endPoint: .bottom
-                                            )
-                                        )
-                                        .frame(height: 80)
-                                    
-                                    TextField("", text: $viewModel.caption)
-                                        .lineLimit(1)
-                                        .textFieldStyle(.plain)
-                                        .font(.footnote)
-                                        .tint(Color(UIColor.white.withAlphaComponent(0.8)))
-                                        .foregroundColor(Color(UIColor.white.withAlphaComponent(0.8)))
-                                        .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 4))
-                                        .placeholder(when: viewModel.caption.isEmpty) {
-                                            Text(placeholder)
-                                                .font(.footnote)
-                                                .foregroundColor(Color(UIColor.white.withAlphaComponent(0.8)))
-                                                .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 4))
-                                                .lineLimit(1)
-                                        }
-                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 10, trailing: 0))
-                                        .disabled(!viewModel.isCaptionEditable)
-                                }
-                            }
-                        )
-                    
                     // loading…
                     if viewModel.output == nil, viewModel.error == nil {
                         ProgressView()
@@ -189,34 +149,41 @@ public struct AttachmentView: View {
                                 .frame(maxWidth: 240)
                         }
                     }
+                    
+                    if viewModel.thumbnail != nil {
+                        let hasCaption = !viewModel.caption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        Button {
+                            isEditingCaption = true
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(phosphor: hasCaption ? .pencilSimple : .plus)
+                                Text(verbatim: "ALT")
+                            }
+                        }
+                        .buttonStyle(.overlay(hasCaption ? .prominent : .subtle))
+                        .accessibilityLabel(hasCaption ? L10nLookup.Scene.Composer.Attachment.editAltText : L10nLookup.Scene.Composer.Attachment.addAltText)
+                        .accessibilityValue(viewModel.caption)
+                        .padding(8)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    }
                 }   // end ZStack
             )
+            .sheet(
+                isPresented: $isEditingCaption) {
+                    if let thumbnail = viewModel.thumbnail {
+                        let prompt: String = switch viewModel.output {
+                        case .video:
+                            L10n.Scene.Compose.Attachment.descriptionVideo
+                        case .image, nil:
+                            L10n.Scene.Compose.Attachment.descriptionPhoto
+                        }
+                        let allowsFocalPoint = switch viewModel.output {
+                        case .image: true
+                        case .video, nil: false
+                        }
+                        AltTextEditingSheet(image: thumbnail, prompt: prompt, caption: $viewModel.caption, focalPoint: $viewModel.focus, allowsFocalPoint: allowsFocalPoint)
+                    }
+                }
     }   // end body
     
-}
-
-// https://stackoverflow.com/a/57715771/3797903
-extension View {
-    fileprivate func placeholder<Content: View>(
-        when shouldShow: Bool,
-        alignment: Alignment = .leading,
-        @ViewBuilder placeholder: () -> Content) -> some View {
-
-        ZStack(alignment: alignment) {
-            placeholder().opacity(shouldShow ? 1 : 0)
-            self
-        }
-    }
-    
-    fileprivate func placeholder(
-        _ text: String,
-        when shouldShow: Bool,
-        alignment: Alignment = .leading) -> some View {
-            
-        placeholder(when: shouldShow, alignment: alignment) {
-            Text(text)
-                .foregroundColor(.white.opacity(0.7))
-                .lineLimit(1)
-        }
-    }
 }

@@ -122,15 +122,17 @@ extension MastodonEditStatusPublisher: StatusPublisher {
                     attachmentIDs.append(attachment.id)
 
                     let caption = attachmentViewModel.caption.trimmingCharacters(in: .whitespacesAndNewlines)
-                    if caption != (attachment.description ?? "") {
+                    let captionChanged = caption != (attachment.description ?? "")
+                    let focus = attachmentViewModel.focus.map { String(format: "%.2f,%.2f", $0.x, $0.y) }
+                    if captionChanged || focus != nil {
                         _ = try await api.updateMedia(
                             domain: authenticationBox.domain,
                             attachmentID: attachment.id,
                             query: .init(
                                 file: nil,
                                 thumbnail: nil,
-                                description: caption,
-                                focus: nil
+                                description: captionChanged ? caption : nil,
+                                focus: focus
                             ),
                             mastodonAuthenticationBox: authenticationBox
                         ).singleOutput()
@@ -163,7 +165,14 @@ extension MastodonEditStatusPublisher: StatusPublisher {
         let mediaAttributes: [Mastodon.API.Statuses.MediaAttributes] = attachmentViewModels.compactMap {
             if case let .mastodonAssetUrl(url: _, attachmentId: attachmentId) = $0.input {
                 let caption = $0.caption.trimmingCharacters(in: .whitespacesAndNewlines)
-                return Mastodon.API.Statuses.MediaAttributes(id: attachmentId, description: caption.isEmpty ? nil : caption)
+                let focus: String? = if $0.focus == $0.originalFocus {
+                    nil
+                } else if let point = $0.focus {
+                    String(format: "%.2f,%.2f", point.x, point.y)
+                } else {
+                    "0,0" // reset
+                }
+                return Mastodon.API.Statuses.MediaAttributes(id: attachmentId, description: caption.isEmpty ? nil : caption, focus: focus)
             } else {
                 return nil
             }

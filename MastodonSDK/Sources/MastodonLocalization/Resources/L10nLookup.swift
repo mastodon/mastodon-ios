@@ -1196,6 +1196,29 @@ public extension L10nLookup.Scene {
             }()
         }
     }
+    
+    struct Composer {
+        public struct Attachment {
+            public static let addAltText: String = {
+               tr("Localizable-Composer", "Scene.Composer.Attachment.addAltText")
+            }()
+            public static let editAltText: String = {
+                tr("Localizable-Composer", "Scene.Composer.Attachment.editAltText")
+            }()
+            public static let setFocalPoint: String = {
+                tr("Localizable-Composer", "Scene.Composer.Attachment.setFocalPoint")
+            }()
+            public static let resetFocalPoint: String = {
+                tr("Localizable-Composer", "Scene.Composer.Attachment.resetFocalPoint")
+            }()
+            public static let focalPointHint: String = {
+                tr("Localizable-Composer", "Scene.Composer.Attachment.focalPointHint")
+            }()
+            public static let resetFocalPointA11yLabel: String = {
+               tr("Localizable-Composer", "Scene.Composer.Attachment.resetFocalPointA11yLabel")
+            }()
+        }
+    }
 }
 
 public extension L10nLookup.Scene {

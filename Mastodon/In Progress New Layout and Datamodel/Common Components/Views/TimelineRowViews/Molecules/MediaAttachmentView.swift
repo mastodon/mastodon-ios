@@ -109,8 +109,7 @@ struct ImageAttachmentDetails {
     
     let originalSize: CGSize?
     let smallSize: CGSize?
-    let focusPercentOffCenterX: CGFloat?  // value between -1(left) and 1(right)
-    let focusPercentOffCenterY: CGFloat?  // value between -1(bottom) and 1(top)
+    let focus: Mastodon.Entity.Attachment.Meta.Focus?
     
     init(_ meta: Mastodon.Entity.Attachment.Meta) {
         if let originalSizeFormat = meta.original {
@@ -125,20 +124,7 @@ struct ImageAttachmentDetails {
             smallSize = nil
         }
         
-        if let focus = meta.focus {
-            focusPercentOffCenterX = focus.x
-            focusPercentOffCenterY = focus.y
-        } else {
-            focusPercentOffCenterX = nil
-            focusPercentOffCenterY = nil
-        }
-    }
-    
-    var focusPoint: UnitPoint {
-        guard let x = focusPercentOffCenterX, let y = focusPercentOffCenterY else { return .center }
-        let clampedX = min(max(x, -1), 1)
-        let clampedY = min(max(y, -1), 1)
-        return UnitPoint(x: (clampedX + 1) / 2.0, y: (1 - clampedY) / 2.0)
+        focus = meta.focus
     }
 }
 
@@ -303,15 +289,9 @@ struct ConcealableMediaAttachmentView<Content: View>: View {
                     }
                 } label: {
                     Text(showAnyway ? L10n.Common.Controls.Status.Actions.hide : L10n.Common.Controls.Status.Actions.show)
-                        .foregroundStyle(.white)
-                        .padding(EdgeInsets(top: ButtonPadding.vertical, leading: ButtonPadding.capsuleHorizontal, bottom: ButtonPadding.vertical, trailing: ButtonPadding.capsuleHorizontal))
-                        .background() {
-                            Capsule()
-                                .fill(buttonBackgroundColor)
-                        }
                 }
                 .fixedSize()
-                .buttonStyle(.borderless)
+                .buttonStyle(.overlay(.prominent))
                 .padding(standardPadding)
             }
         }
@@ -331,7 +311,6 @@ struct ImageGridView: View {
             ForEach(viewModel.imageAttachments) { img in
                 ZStack(alignment: .bottomLeading) { // places the ALT text button
                     BlurhashImageView(url: img.basicData.fullsizeUrl, imageDetails: img.imageDetails, shareTitle: img.basicData.shareTitle, blurhash: viewModel.blurhashes[img.id], onSuccess: nil)
-                        .clipped()
                         .contentShape(Rectangle())
                         .accessibilityLabel(viewModel.altTextTranslations?[img.id] ?? img.basicData.altText ?? "")
                         .onTapGesture {
@@ -342,7 +321,7 @@ struct ImageGridView: View {
                             }
                         }
                     if let altText = viewModel.altTextTranslations?[img.id] ?? img.basicData.altText {
-                        AltTextButton(drawBorder: false, altText: altText, displayAltText: Binding<String?>(
+                        AltTextButton(altText: altText, displayAltText: Binding<String?>(
                             get: {
                                 switch containerOverlayBinding?.wrappedValue {
                                 case .altText(let text):
@@ -389,68 +368,47 @@ struct BlurhashImageView: View {
     @State private var sharableImage: Image?
     
     var body: some View {
-        GeometryReader { geo in
-            let focus = imageDetails.focusPoint
-            let imageAspect = imageDetails.originalSize?.aspectRatio ?? 1
-            let clippedAxis: Axis = geo.size.width > geo.size.height * imageAspect ? .vertical : .horizontal
-            let fillSize = {
-                switch clippedAxis {
-                case .horizontal:
-                    CGSize(width: geo.size.height * imageAspect, height: geo.size.height)
-                case .vertical:
-                    CGSize(width: geo.size.width, height: geo.size.width / imageAspect)
-                }
-            }()
-            ZStack {
-                if let blurhash {
-                    Image(uiImage: blurhash)
-                        .resizable()
-                        .aspectRatio(imageDetails.originalSize?.aspectRatio, contentMode: .fill)
-                }
-                
-                if let url {
-                    WebImage(url: url) { phase in
-                        switch phase {
-                        case .empty:
-                            EmptyView() // show blurhash behind
-                        case .success(let image):
-                            if contentConcealViewModel.currentMode.isShowingMedia {
-                                image
-                                    .resizable()
-                                    .scaledToFill()
-                            }
-                        case .failure:
-                            Image(systemName: "photo.badge.exclamationmark")
-                                .tint(.secondary)
-                                .opacity(0.5)
-                        @unknown default:
-                            EmptyView()
+        ZStack {
+            if let blurhash {
+                Image(uiImage: blurhash)
+                    .resizable()
+                    .aspectRatio(imageDetails.originalSize?.aspectRatio, contentMode: .fill)
+            }
+            
+            if let url {
+                WebImage(url: url) { phase in
+                    switch phase {
+                    case .empty:
+                        EmptyView() // show blurhash behind
+                    case .success(let image):
+                        if contentConcealViewModel.currentMode.isShowingMedia {
+                            image
+                                .resizable()
+                                .scaledToFill()
                         }
+                    case .failure:
+                        Image(systemName: "photo.badge.exclamationmark")
+                            .tint(.secondary)
+                            .opacity(0.5)
+                    @unknown default:
+                        EmptyView()
                     }
-                    .onSuccess() { image,_,_ in
-                        DispatchQueue.main.async {
-                            let swiftImage = Image(uiImage: image)
-                            self.sharableImage = swiftImage
-                            self.onSuccess?(swiftImage)
-                        }
+                }
+                .onSuccess() { image,_,_ in
+                    DispatchQueue.main.async {
+                        let swiftImage = Image(uiImage: image)
+                        self.sharableImage = swiftImage
+                        self.onSuccess?(swiftImage)
                     }
                 }
             }
-            .contextMenu {
-                if let sharableImage {
-                    ShareLink(item: sharableImage, preview: SharePreview(shareTitle ?? L10nLookup.CommonControls.genericImageDescription, image: sharableImage))
-                }
-            }
-            .frame(width: fillSize.width, height: fillSize.height)
-            .offset(x: focalPointCenteringOffset(frameLength: geo.size.width, imageLength: fillSize.width, focus: focus.x), y: focalPointCenteringOffset(frameLength: geo.size.height, imageLength: fillSize.height, focus: focus.y))
         }
-    }
-    
-    private func focalPointCenteringOffset(frameLength: CGFloat, imageLength: CGFloat, focus: CGFloat) -> CGFloat {
-        let minOffset = frameLength - imageLength // prevent a gap between image edge and frame on bottom or right edge
-        let idealOffset = frameLength / 2.0 - imageLength * focus
-        let maxOffset: CGFloat = 0 // prevent a gap between image edge and frame on top or left edge
-        return min(maxOffset, max(minOffset, idealOffset))
+        .contextMenu {
+            if let sharableImage {
+                ShareLink(item: sharableImage, preview: SharePreview(shareTitle ?? L10nLookup.CommonControls.genericImageDescription, image: sharableImage))
+            }
+        }
+        .cropToFill(aspectRatio: imageDetails.originalSize?.aspectRatio ?? 1, focusing: imageDetails.focus)
     }
 }
 

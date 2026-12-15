@@ -62,7 +62,6 @@ struct AltTextOverlay: View {
 /// This button sets the displayAltText.wrappedValue to altText when tapped.  Use the AltTextOverlay to display the text in a dismissable view.
 /// The button is hidden from accessibility since accessibility users should have access to the alt text as a description of the media without performing a special action.
 struct AltTextButton: View {
-    let drawBorder: Bool
     let altText: String
     let displayAltText: Binding<String?>
     
@@ -70,18 +69,10 @@ struct AltTextButton: View {
         Button {
             displayAltText.wrappedValue = altText
         } label: {
-            Text("ALT")
-                .foregroundStyle(.white)
-                .padding(.vertical, ButtonPadding.vertical)
-                .padding(.horizontal, ButtonPadding.horizontal)
-                .background() {
-                    RoundedRectangle(cornerRadius: CornerRadius.small)
-                        .fill(buttonBackgroundColor)
-                        .stroke(drawBorder ? Color.secondary : .clear)
-                }
+            Text(verbatim: "ALT")
         }
         .fixedSize()
-        .buttonStyle(.borderless)
+        .buttonStyle(.overlay(.prominent))
         .accessibilityHidden(true)
     }
 }

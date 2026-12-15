@@ -317,19 +317,17 @@ extension ComposeContentView {
         VStack(spacing: 16) {
             ForEach(viewModel.attachmentViewModels, id: \.self) { attachmentViewModel in
                 AttachmentView(viewModel: attachmentViewModel)
-                    .clipShape(RoundedRectangle(cornerRadius: 4))
-                    .badgeView(
+                    .clipShape(RoundedRectangle(cornerRadius: CornerRadius.standard))
+                    .overlay(alignment: .topTrailing) {
                         Button {
                             viewModel.attachmentViewModels.removeAll(where: { $0 === attachmentViewModel })
                         } label: {
-                            Image(systemName: "minus.circle.fill")
-                                .resizable()
-                                .frame(width: 20, height: 20)
-                                .foregroundColor(.red)
-                                .background(Color.white)
-                                .clipShape(Circle())
+                            Image(phosphor: .trash)
                         }
-                    )
+                        .buttonStyle(.overlay(.prominent, isCircle: true))
+                        .accessibilityLabel(L10n.Common.Controls.Actions.remove)
+                        .padding(8)
+                    }
             }   // end ForEach
         }   // end VStack
     }

@@ -142,8 +142,36 @@ extension Mastodon.Entity.Attachment.Meta {
         }
     }
     
-    public struct Focus: Codable, Sendable {
+    public struct Focus: Codable, Sendable, Equatable {
         public let x: Double
         public let y: Double
+        
+        public init(x: Double, y: Double) {
+            self.x = x
+            self.y = y
+        }
+    }
+}
+
+extension Mastodon.Entity.Attachment.Meta.Focus {
+    public static let center = Self(x: 0, y: 0)
+    
+    public init(viewPoint: CGPoint, in viewSize: CGSize) {
+        let fractionX = viewSize.width > 0 ? min(max(viewPoint.x / viewSize.width, 0), 1) : 0.5
+        let fractionY = viewSize.height > 0 ? min(max(viewPoint.y / viewSize.height, 0), 1) : 0.5
+        self.init(x: Double(fractionX * 2 - 1), y: Double(1 - fractionY * 2))
+    }
+    
+    public func viewPoint(in viewSize: CGSize) -> CGPoint {
+        let fractionX = (CGFloat(min(max(x, -1), 1)) + 1) / 2
+        let fractionY = (1 - CGFloat(min(max(y, -1), 1))) / 2
+        return CGPoint(x: fractionX * viewSize.width, y: fractionY * viewSize.height)
+    }
+    
+    public func cropOffset(imageSize: CGSize, in frameSize: CGSize) -> CGSize {
+        let focusPoint = viewPoint(in: imageSize)
+        let offsetX = min(0, max(frameSize.width - imageSize.width, frameSize.width / 2 - focusPoint.x))
+        let offsetY = min(0, max(frameSize.height - imageSize.height, frameSize.height / 2 - focusPoint.y))
+        return CGSize(width: offsetX, height: offsetY)
     }
 }

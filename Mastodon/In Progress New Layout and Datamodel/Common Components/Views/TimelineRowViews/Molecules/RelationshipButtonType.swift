@@ -28,7 +28,7 @@ enum RelationshipButtonType {
         case rejectFollowRequest
         case noAction
         
-        var capsuleProminence: CapsuleButtonStyle.Prominence {
+        var buttonProminence: ButtonProminence {
             switch self {
             case .follow, .editProfile, .approveFollowRequest:
                 return .prominent
@@ -178,7 +178,7 @@ enum RelationshipButtonType {
     }
 
     func capsuleStyle(isLarge: Bool) -> CapsuleButtonStyle {
-        CapsuleButtonStyle(buttonAction.capsuleProminence, isLarge: isLarge)
+        CapsuleButtonStyle(buttonAction.buttonProminence, isLarge: isLarge)
     }
     
     var a11yActionTitle: String? {

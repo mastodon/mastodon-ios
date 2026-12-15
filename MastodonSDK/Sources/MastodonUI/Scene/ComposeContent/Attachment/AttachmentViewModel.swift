@@ -45,8 +45,8 @@ final public class AttachmentViewModel: NSObject, ObservableObject, Identifiable
     public let input: Input
     public let sizeLimit: SizeLimit
     @Published public internal(set) var caption = ""
-    @Published public private(set) var isCaptionEditable = true
-    let isEditing: Bool
+    @Published public internal(set) var focus: Mastodon.Entity.Attachment.Meta.Focus? = nil
+    let originalFocus: Mastodon.Entity.Attachment.Meta.Focus?
 
     // output
     @Published public private(set) var output: Output?
@@ -75,16 +75,17 @@ final public class AttachmentViewModel: NSObject, ObservableObject, Identifiable
         input: Input,
         sizeLimit: SizeLimit,
         delegate: AttachmentViewModelDelegate,
-        isEditing: Bool = false,
-        caption: String? = nil
+        caption: String? = nil,
+        focus: Mastodon.Entity.Attachment.Meta.Focus? = nil
     ) {
         self.authenticationBox = authenticationBox
         self.input = input
         self.sizeLimit = sizeLimit
         self.delegate = delegate
-        self.isEditing = isEditing
 
         self.caption = caption ?? ""
+        self.focus = focus
+        self.originalFocus = focus
 
         super.init()
         
@@ -137,9 +138,6 @@ final public class AttachmentViewModel: NSObject, ObservableObject, Identifiable
                 
                 switch input {
                 case .mastodonAssetUrl:
-                    if self.isEditing == false {
-                        self.isCaptionEditable = false
-                    }
                     self.uploadState = .finish
                     self.output = output
                     self.uploadResult = .exists

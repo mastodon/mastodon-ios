@@ -44,6 +44,7 @@ public enum PhosphorIcon: String, CaseIterable, Sendable {
     case house
     case list
     case magnifyingGlass = "magnifying-glass"
+    case pencilSimple = "pencil-simple"
     case penNib = "pen-nib"
     case penNibLight = "pen-nib-light"
     case plus
@@ -51,6 +52,7 @@ public enum PhosphorIcon: String, CaseIterable, Sendable {
     case rssSimple = "rss-simple"
     case signOut = "sign-out"
     case slidersHorizontal = "sliders-horizontal"
+    case trash
     case user
     case userPlus = "user-plus"
     case usersFour = "users-four"

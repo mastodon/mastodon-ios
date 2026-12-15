@@ -70,16 +70,11 @@ struct FullSizeImageGallery: View {
             VStack(alignment: .trailing) {
                 if let sharableImage = viewModel.sharableImages[currentAttachment.id] {
                     ShareLink(item: sharableImage, preview: SharePreview(currentAttachment.basicData.shareTitle ?? L10nLookup.CommonControls.genericImageDescription, image: sharableImage))
-                        .padding(.vertical, ButtonPadding.vertical)
-                        .padding(.horizontal, ButtonPadding.horizontal)
-                        .background() {
-                            RoundedRectangle(cornerRadius: CornerRadius.small)
-                                .fill(buttonBackgroundColor)
-                        }
-                        .environment(\.colorScheme, .dark)
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.overlay(.prominent, isCircle: true))
                 }
                 if let currentPageAltText = viewModel.altTextTranslations?[currentAttachment.id] ?? currentAttachment.basicData.altText {
-                    AltTextButton(drawBorder: true, altText: currentPageAltText, displayAltText: Binding<String?>(
+                    AltTextButton(altText: currentPageAltText, displayAltText: Binding<String?>(
                         get: { displayAltText },
                         set: { newValue in displayAltText = newValue}
                     ))

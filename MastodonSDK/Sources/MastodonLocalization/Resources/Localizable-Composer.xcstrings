@@ -1,0 +1,77 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Scene.Composer.Attachment.addAltText" : {
+      "comment" : "VoiceOver button name and title of the sheet it opens. Keep it short and do not translate “ALT”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add ALT text"
+          }
+        }
+      }
+    },
+    "Scene.Composer.Attachment.editAltText" : {
+      "comment" : "VoiceOver button name. Do not translate “ALT”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit ALT text"
+          }
+        }
+      }
+    },
+    "Scene.Composer.Attachment.focalPointHint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a point that should stay visible when display crops the image"
+          }
+        }
+      }
+    },
+    "Scene.Composer.Attachment.resetFocalPoint" : {
+      "comment" : "button to reset the focal point of the image",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
+          }
+        }
+      }
+    },
+    "Scene.Composer.Attachment.resetFocalPointA11yLabel" : {
+      "comment" : "button to reset the focal point of the image (for VoiceOver)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset focal point"
+          }
+        }
+      }
+    },
+    "Scene.Composer.Attachment.setFocalPoint" : {
+      "comment" : "button to show the UI to set the point of an image that should remain visible regardless of cropping",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set focal point"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

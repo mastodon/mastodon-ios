@@ -276,9 +276,11 @@ public final class ComposeContentViewModel: NSObject, ObservableObject {
                     input: .mastodonAssetUrl(url: url, attachmentId: $0.id),
                     sizeLimit: sizeLimit,
                     delegate: self,
-                    isEditing: true,
-                    caption: $0.altDescription
-                )
+                    caption: $0.altDescription,
+                    focus: $0.focus.flatMap { mastodonFocusPoint in
+                        mastodonFocusPoint == .zero ? nil : Mastodon.Entity.Attachment.Meta.Focus(x: mastodonFocusPoint.x, y: mastodonFocusPoint.y)
+                    }
+                ) // .zero means center
                 return attachmentViewModel
             }
         }
