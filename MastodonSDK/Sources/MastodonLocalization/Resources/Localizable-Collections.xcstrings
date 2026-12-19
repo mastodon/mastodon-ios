@@ -3226,8 +3226,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Created by you"
+            "state" : "translated",
+            "value" : "Créées par vous"
           }
         },
         "ga" : {
@@ -3850,8 +3850,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Featuring you"
+            "state" : "translated",
+            "value" : "Avec vous"
           }
         },
         "ga" : {
@@ -4162,8 +4162,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Go to Settings"
+            "state" : "translated",
+            "value" : "Accéder aux paramètres"
           }
         },
         "ga" : {
@@ -4786,8 +4786,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Last updated: %1$(timeAgo)@"
+            "state" : "translated",
+            "value" : "Dernière mise à jour : %1$(timeAgo)@"
           }
         },
         "ga" : {
@@ -5410,8 +5410,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Allow people to add you to collections by turning on “%1$(setting)@” in “%2$(settingScreenTitle)@”"
+            "state" : "translated",
+            "value" : "Permettre à des personnes de vous ajouter à des collections en activant « %1$(setting)@ » dans « %2$(settingScreenTitle)@ »"
           }
         },
         "ga" : {
@@ -5722,8 +5722,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "You have not been added to any collections yet."
+            "state" : "translated",
+            "value" : "Vous n'avez pas encore été ajouté·e à une collection."
           }
         },
         "ga" : {
@@ -8650,8 +8650,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Check out my collection:"
+            "state" : "translated",
+            "value" : "Découvrez ma collection :"
           }
         },
         "ga" : {
@@ -8962,8 +8962,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Check out this cool collection:"
+            "state" : "translated",
+            "value" : "Découvrez cette collection incroyable :"
           }
         },
         "ga" : {
@@ -9586,8 +9586,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share your new collection!"
+            "state" : "translated",
+            "value" : "Partager votre nouvelle collection !"
           }
         },
         "ga" : {
@@ -9898,8 +9898,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Alphabetical order"
+            "state" : "translated",
+            "value" : "Ordre alphabétique"
           }
         },
         "ga" : {
@@ -10210,8 +10210,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Date added"
+            "state" : "translated",
+            "value" : "Date d'ajout"
           }
         },
         "ga" : {
@@ -10522,8 +10522,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Most followers"
+            "state" : "translated",
+            "value" : "Nombre d'abonné·e·s"
           }
         },
         "ga" : {
@@ -10834,8 +10834,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Last active"
+            "state" : "translated",
+            "value" : "Dernière activité"
           }
         },
         "ga" : {
@@ -11146,8 +11146,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Sort by"
+            "state" : "translated",
+            "value" : "Trier par "
           }
         },
         "ga" : {
