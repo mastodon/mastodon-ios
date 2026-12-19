@@ -1355,8 +1355,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Link copied"
+            "state" : "translated",
+            "value" : "Lien copié"
           }
         },
         "ga" : {
@@ -1979,8 +1979,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share to…"
+            "state" : "translated",
+            "value" : "Partager avec…"
           }
         },
         "ga" : {
