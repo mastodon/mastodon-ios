@@ -1337,8 +1337,8 @@
         },
         "et" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Link copied"
+            "state" : "translated",
+            "value" : "Link on kopeeritud"
           }
         },
         "eu" : {
@@ -1355,8 +1355,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Link copied"
+            "state" : "translated",
+            "value" : "Lien copié"
           }
         },
         "ga" : {
@@ -1961,8 +1961,8 @@
         },
         "et" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share to…"
+            "state" : "translated",
+            "value" : "Jaga rakendusega…"
           }
         },
         "eu" : {
@@ -1979,8 +1979,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Share to…"
+            "state" : "translated",
+            "value" : "Partager avec…"
           }
         },
         "ga" : {
